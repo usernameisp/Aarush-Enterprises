@@ -1,0 +1,293 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarush Enterprises | Premium Hospitality Supplies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{--primary:#000000;--accent:#000000;--accent-light:#ffffff;--white:#fff;--gray-light:#f5f5f5;--success:#000000;--text:#111111;}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"DM Sans",sans-serif;color:var(--text);background:#fff}
+    h1,h2,h3,h4,h5,h6{font-family:"Playfair Display",serif}
+    .section-content{padding:90px 0}
+    .navbar{transition:all .35s ease}
+    .navbar.is-solid{background:rgba(0,0,0,.96)!important;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .brand-mark{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;color:#000;font-weight:800}
+    .brand-text{font-weight:800;letter-spacing:.2px}
+    .btn-wa{background:#000;border-color:#000;color:#fff;font-weight:700}
+    .btn-wa:hover{background:#1f1f1f;border-color:#1f1f1f;color:#fff}
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-bottom:58px;background:
+      radial-gradient(circle at 80% 25%,rgba(255,255,255,.08),transparent 42%),
+      linear-gradient(135deg,#000,#1a1a1a);}
+    .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#ffffff 1px, transparent 1px);background-size:3px 3px}
+    .hero .container{position:relative;z-index:2}
+    .hero h1{font-size:clamp(2rem,4.2vw,4rem);line-height:1.05}
+    .hero h2{font-size:clamp(1.25rem,2.6vw,2rem)}
+    .hero p{color:#e6e6e6}
+    .hero-copy .btn{border-radius:12px;padding:.8rem 1.2rem}
+    .hero-showcase{position:relative;height:520px;perspective:1200px}
+    .hero-card{position:absolute;width:168px;height:180px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 16px 45px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+    .hero-card img{width:100%;height:110px;object-fit:contain}
+    .hero-card span{font-size:.82rem;font-weight:700;color:#111;text-align:center}
+    .marquee-wrap{background:#000;overflow:hidden;padding:14px 0;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+    .hero-marquee{position:absolute;left:0;right:0;bottom:0;z-index:3}
+    .marquee-track{display:inline-block;white-space:nowrap;color:#fff;font-weight:700;animation:marquee 28s linear infinite}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .stats-card,.category-card,.sell-card,.why-card,.testimonial-card{background:#fff;border-radius:18px;box-shadow:0 14px 32px rgba(0,0,0,.12)}
+    .stats-card{padding:22px;text-align:center}
+    .stats-num{font-size:2rem;color:#000;font-weight:800}
+    .category-card{overflow:hidden;border:1px solid #dcdcdc;cursor:pointer;height:100%}
+    .category-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+    .category-card .body{padding:14px}
+    .sell-card{padding:14px;height:100%}
+    .sell-card img{width:100%;height:170px;object-fit:contain;background:#f8f9fa;border-radius:12px;padding:10px}
+    .sell-scroll{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .why-card{padding:24px;height:100%}
+    .why-icon{font-size:2rem;color:#000}
+    .cta-band{background:linear-gradient(130deg,#000,#1a1a1a);color:#fff;border-radius:22px;padding:52px 24px;text-align:center}
+    footer{background:#000;color:#fff}
+    footer a{color:#fff;text-decoration:none}
+    footer a:hover{color:#cfcfcf}
+    .text-warning,.text-warning-emphasis{color:#000 !important}
+    @media (max-width:991.98px){
+      .hero{padding-top:90px;padding-bottom:103px}
+      .hero-showcase{height:460px}
+      .hero-card{width:140px;height:152px}
+      .hero-card img{height:88px}
+      .sell-scroll{display:flex;overflow-x:auto;padding-bottom:6px}
+      .sell-scroll .col{min-width:280px}
+    }
+  </style>
+</head>
+<body>
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark"><i class="fa-solid fa-box"></i></span>
+        <span class="brand-text">Aarush Enterprises</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-wa" href="https://wa.me/919921260647" target="_blank"><i class="fa-brands fa-whatsapp me-1"></i>Order on WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6 hero-copy text-white">
+          <h1 id="heroH1" class="mb-2">Premium Hospitality Supplies</h1>
+          <h2 id="heroH2" class="mb-3 text-white">For Hotels, Restaurants &amp; Cafes</h2>
+          <p id="heroP" class="mb-4">Bulk wholesale packaging, cleaning &amp; kitchen supplies trusted by 1000+ businesses across India.</p>
+          <div id="heroBtns" class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light text-dark fw-bold" href="products.html">Explore Products</a>
+            <a class="btn btn-wa" href="https://wa.me/919921260647" target="_blank">WhatsApp Us Now</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div id="heroShowcase" class="hero-showcase">
+            <div class="hero-card" data-depth="18" style="left:4%;top:12%">
+              <img src="https://loremflickr.com/800/600/paper,cup?lock=1001" alt="Paper Cup" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Paper Cup</span>
+            </div>
+            <div class="hero-card" data-depth="-14" style="left:39%;top:3%">
+              <img src="https://loremflickr.com/800/600/plastic,cup?lock=1007" alt="Plastic Glass" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Plastic Glass</span>
+            </div>
+            <div class="hero-card" data-depth="12" style="left:72%;top:16%">
+              <img src="https://loremflickr.com/800/600/tissue,box?lock=1027" alt="Tissue Box" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Tissue Box</span>
+            </div>
+            <div class="hero-card" data-depth="-18" style="left:10%;top:53%">
+              <img src="https://loremflickr.com/800/600/food,plastic,container?lock=1009" alt="Food Container" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Container</span>
+            </div>
+            <div class="hero-card" data-depth="10" style="left:42%;top:60%">
+              <img src="https://loremflickr.com/800/600/aluminium,foil,roll?lock=1023" alt="Silver Foil Roll" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Silver Foil</span>
+            </div>
+            <div class="hero-card" data-depth="-9" style="left:73%;top:57%">
+              <img src="https://loremflickr.com/800/600/dishwashing,liquid?lock=1014" alt="Dishwash Liquid" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Dishwash</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="marquee-wrap hero-marquee">
+      <div class="marquee-track">
+        Paper Cups | Plastic Glasses | Tissues | Food Containers | Silver Foil | Dishwash | Handwash | Phenyl | Wooden Spoons | Paper Dishes | Cling Wrap | Napkins |
+        Paper Cups | Plastic Glasses | Tissues | Food Containers | Silver Foil | Dishwash | Handwash | Phenyl | Wooden Spoons | Paper Dishes | Cling Wrap | Napkins |
+      </div>
+    </section>
+  </header>
+
+  <section class="section-content bg-light">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="stats-card section-content-item"><div class="stats-num" data-count="500">0</div><div>Products</div></div></div>
+        <div class="col-6 col-lg-3"><div class="stats-card section-content-item"><div class="stats-num" data-count="1000">0</div><div>Happy Clients</div></div></div>
+        <div class="col-6 col-lg-3"><div class="stats-card section-content-item"><div class="stats-num" data-count="10">0</div><div>Years Experience</div></div></div>
+        <div class="col-6 col-lg-3"><div class="stats-card section-content-item"><div class="stats-num" data-count="24">0</div><div>Fast Delivery (hrs)</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-content">
+    <div class="container">
+      <div class="text-center mb-4 section-content-item">
+        <h2>Shop by Category</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-2"><a href="products.html?category=Paper+Products" class="text-decoration-none"><div class="category-card category-anim"><img src="https://loremflickr.com/800/600/paper,cup?lock=1001" alt="Paper Products" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><div class="body"><h6 class="mb-1 text-dark">Paper Products</h6><span class="badge text-bg-light">6 items</span></div></div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="products.html?category=Plastic+Ware" class="text-decoration-none"><div class="category-card category-anim"><img src="https://loremflickr.com/800/600/plastic,cup?lock=1007" alt="Plastic Ware" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><div class="body"><h6 class="mb-1 text-dark">Plastic Ware</h6><span class="badge text-bg-light">6 items</span></div></div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="products.html?category=Cleaning+Supplies" class="text-decoration-none"><div class="category-card category-anim"><img src="https://loremflickr.com/800/600/dishwashing,liquid?lock=1014" alt="Cleaning Supplies" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><div class="body"><h6 class="mb-1 text-dark">Cleaning Supplies</h6><span class="badge text-bg-light">6 items</span></div></div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="products.html?category=Packaging+%26+Foils" class="text-decoration-none"><div class="category-card category-anim"><img src="https://loremflickr.com/800/600/packaging,food,wrap?lock=1031" alt="Food Packaging" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><div class="body"><h6 class="mb-1 text-dark">Food Packaging</h6><span class="badge text-bg-light">4 items</span></div></div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="products.html?category=Kitchen+Essentials" class="text-decoration-none"><div class="category-card category-anim"><img src="https://loremflickr.com/800/600/wooden,cutlery?lock=1032" alt="Kitchen Essentials" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><div class="body"><h6 class="mb-1 text-dark">Kitchen Essentials</h6><span class="badge text-bg-light">4 items</span></div></div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="products.html?category=Tissues+%26+Wipes" class="text-decoration-none"><div class="category-card category-anim"><img src="https://loremflickr.com/800/600/tissue,box?lock=1027" alt="Tissues and Wipes" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><div class="body"><h6 class="mb-1 text-dark">Tissues &amp; Wipes</h6><span class="badge text-bg-light">4 items</span></div></div></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-content bg-light">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4 section-content-item">
+        <h2 class="mb-0">Best Selling Products</h2>
+        <a href="products.html" class="btn btn-outline-dark btn-sm">View All</a>
+      </div>
+      <div class="sell-scroll">
+        <div class="col"><div class="sell-card"><img src="https://loremflickr.com/800/600/paper,cup?lock=1001" alt="Paper cups" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><h6 class="mt-3">Paper Cups 100ml</h6><p class="text-secondary small mb-2">Pack of 100</p><div class="d-flex justify-content-between align-items-center"><strong class="text-warning-emphasis">₹450</strong><a class="btn btn-sm btn-wa" href="https://wa.me/919921260647" target="_blank">Order Now</a></div></div></div>
+        <div class="col"><div class="sell-card"><img src="https://loremflickr.com/800/600/plastic,cup?lock=1007" alt="Plastic glasses" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><h6 class="mt-3">Plastic Glasses 200ml</h6><p class="text-secondary small mb-2">Pack of 100</p><div class="d-flex justify-content-between align-items-center"><strong class="text-warning-emphasis">₹320</strong><a class="btn btn-sm btn-wa" href="https://wa.me/919921260647" target="_blank">Order Now</a></div></div></div>
+        <div class="col"><div class="sell-card"><img src="https://loremflickr.com/800/600/dishwashing,liquid?lock=1014" alt="Dishwash" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><h6 class="mt-3">Dishwash Liquid 5L</h6><p class="text-secondary small mb-2">Commercial pack</p><div class="d-flex justify-content-between align-items-center"><strong class="text-warning-emphasis">₹420</strong><a class="btn btn-sm btn-wa" href="https://wa.me/919921260647" target="_blank">Order Now</a></div></div></div>
+        <div class="col"><div class="sell-card"><img src="https://loremflickr.com/800/600/food,plastic,container?lock=1009" alt="Container" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><h6 class="mt-3">Containers 500ml</h6><p class="text-secondary small mb-2">Pack of 50</p><div class="d-flex justify-content-between align-items-center"><strong class="text-warning-emphasis">₹650</strong><a class="btn btn-sm btn-wa" href="https://wa.me/919921260647" target="_blank">Order Now</a></div></div></div>
+        <div class="col"><div class="sell-card"><img src="https://loremflickr.com/800/600/aluminium,foil,roll?lock=1023" alt="Foil" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><h6 class="mt-3">Silver Foil Roll</h6><p class="text-secondary small mb-2">9 inch x 100m</p><div class="d-flex justify-content-between align-items-center"><strong class="text-warning-emphasis">₹680</strong><a class="btn btn-sm btn-wa" href="https://wa.me/919921260647" target="_blank">Order Now</a></div></div></div>
+        <div class="col"><div class="sell-card"><img src="https://loremflickr.com/800/600/tissue,box?lock=1027" alt="Tissue" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><h6 class="mt-3">Facial Tissue Box</h6><p class="text-secondary small mb-2">200 pulls</p><div class="d-flex justify-content-between align-items-center"><strong class="text-warning-emphasis">₹120</strong><a class="btn btn-sm btn-wa" href="https://wa.me/919921260647" target="_blank">Order Now</a></div></div></div>
+        <div class="col"><div class="sell-card"><img src="https://loremflickr.com/800/600/wooden,spoon?lock=1019" alt="Wooden spoon" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><h6 class="mt-3">Wooden Spoons</h6><p class="text-secondary small mb-2">Pack of 50</p><div class="d-flex justify-content-between align-items-center"><strong class="text-warning-emphasis">₹250</strong><a class="btn btn-sm btn-wa" href="https://wa.me/919921260647" target="_blank">Order Now</a></div></div></div>
+        <div class="col"><div class="sell-card"><img src="https://loremflickr.com/800/600/paper,plate?lock=1003" alt="Paper plate" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3C/svg%3E';"><h6 class="mt-3">Paper Plates 7 inch</h6><p class="text-secondary small mb-2">Pack of 50</p><div class="d-flex justify-content-between align-items-center"><strong class="text-warning-emphasis">₹380</strong><a class="btn btn-sm btn-wa" href="https://wa.me/919921260647" target="_blank">Order Now</a></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-content">
+    <div class="container">
+      <div class="text-center mb-4 section-content-item"><h2>Why Choose Aarush Enterprises</h2></div>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="why-card section-content-item"><div class="why-icon mb-2"><i class="fa-solid fa-truck-fast"></i></div><h5>Fast Bulk Delivery</h5><p class="mb-0 text-secondary">Same day or next day delivery across the city.</p></div></div>
+        <div class="col-md-4"><div class="why-card section-content-item"><div class="why-icon mb-2"><i class="fa-solid fa-indian-rupee-sign"></i></div><h5>Wholesale Pricing</h5><p class="mb-0 text-secondary">Best rates for bulk orders, no MOQ restrictions.</p></div></div>
+        <div class="col-md-4"><div class="why-card section-content-item"><div class="why-icon mb-2"><i class="fa-solid fa-circle-check"></i></div><h5>Quality Assured</h5><p class="mb-0 text-secondary">ISI marked and food-grade certified products.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-content bg-light">
+    <div class="container">
+      <div class="text-center mb-4 section-content-item"><h2>Trusted by Leading Establishments</h2></div>
+      <div id="testiCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-inner">
+          <div class="carousel-item active"><div class="testimonial-card p-4 text-center"><p class="text-warning mb-2">â˜…â˜…â˜…â˜…â˜…</p><p>"Reliable supplies and consistent quality every single week."</p><h6 class="mb-0">Regal Grand Hotel</h6></div></div>
+          <div class="carousel-item"><div class="testimonial-card p-4 text-center"><p class="text-warning mb-2">â˜…â˜…â˜…â˜…â˜…</p><p>"Their bulk pricing and same-day delivery help us run smoothly."</p><h6 class="mb-0">Urban Table Restaurants</h6></div></div>
+          <div class="carousel-item"><div class="testimonial-card p-4 text-center"><p class="text-warning mb-2">â˜…â˜…â˜…â˜…â˜…</p><p>"From paper cups to cleaners, one trusted vendor for all supplies."</p><h6 class="mb-0">Beanstone Cafe Chain</h6></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-content">
+    <div class="container">
+      <div class="cta-band section-content-item">
+        <h2 class="mb-2">Ready to Place a Bulk Order?</h2>
+        <p class="mb-4">Your Trusted Hospitality Supply Partner</p>
+        <a href="https://wa.me/919921260647" class="btn btn-wa btn-lg" target="_blank"><i class="fa-brands fa-whatsapp me-2"></i>Order on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pt-5 pb-2">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <h5>Aarush Enterprises</h5>
+          <p class="mb-0">Your Trusted Hospitality Supply Partner</p>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6>Quick Links</h6>
+          <a class="d-block mb-1" href="index.html">Home</a><a class="d-block mb-1" href="about.html">About</a><a class="d-block mb-1" href="services.html">Services</a><a class="d-block" href="contact.html">Contact</a>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h6>Top Products</h6>
+          <div>Paper Cups</div><div>Plastic Glasses</div><div>Food Containers</div><div>Dishwash</div><div>Silver Foil</div><div>Napkins</div>
+        </div>
+        <div class="col-lg-4">
+          <h6>Contact</h6>
+          <div>123 Market Road, Mumbai, India</div>
+          <div>+91 99212 60647</div>
+          <div>sales@aarushenterprises.in</div>
+          <a href="https://wa.me/919921260647" target="_blank">WhatsApp Chat</a>
+        </div>
+      </div>
+      <hr class="border-secondary">
+      <div class="text-center small">© 2025 Aarush Enterprises. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    // CHANGE WHATSAPP NUMBER ABOVE
+    const WHATSAPP_NUMBER = "919921260647";
+    gsap.registerPlugin(ScrollTrigger);
+
+    const nav = document.getElementById("mainNav");
+    ScrollTrigger.create({start:80,onUpdate:self=>nav.classList.toggle("is-solid",self.scroll()>80)});
+
+    const heroTL = gsap.timeline({defaults:{ease:"power3.out"}});
+    heroTL.from("#heroH1",{clipPath:"inset(100% 0 0 0)",duration:.9})
+      .from("#heroH2",{y:24,opacity:0,duration:.65},"-=.45")
+      .from("#heroP",{y:24,opacity:0,duration:.65},"-=.4")
+      .from("#heroBtns .btn",{scale:.8,opacity:0,stagger:.12,duration:.5},"-=.35");
+
+    const cards = gsap.utils.toArray(".hero-card");
+    gsap.from(cards,{opacity:0,scale:.5,x:(i)=>[-220,-100,130,-140,200,110][i],y:(i)=>[-140,-120,-60,90,110,130][i],stagger:.15,duration:1.1,ease:"back.out(1.4)"});
+    [1.8,2.2,1.5,2.5,2.0,1.7].forEach((d,i)=>gsap.to(cards[i],{y:"+=15",repeat:-1,yoyo:true,duration:d,ease:"sine.inOut"}));
+    cards.forEach((c)=>gsap.to(c,{rotation:"+=3",repeat:-1,yoyo:true,duration:3,ease:"sine.inOut"}));
+
+    const showcase = document.getElementById("heroShowcase");
+    showcase.addEventListener("mousemove",(e)=>{
+      const r = showcase.getBoundingClientRect();
+      const x = (e.clientX-r.left)/r.width-.5;
+      const y = (e.clientY-r.top)/r.height-.5;
+      cards.forEach(card=>{
+        const depth = Number(card.dataset.depth||10);
+        gsap.to(card,{x:x*depth,y:y*depth,duration:.45,overwrite:"auto"});
+      });
+    });
+    showcase.addEventListener("mouseleave",()=>cards.forEach(card=>gsap.to(card,{x:0,y:0,duration:.6})));
+
+    gsap.utils.toArray(".stats-num").forEach((el)=>{
+      const target=Number(el.dataset.count||0),obj={v:0};
+      gsap.to(obj,{v:target,duration:1.8,ease:"power1.out",scrollTrigger:{trigger:el,start:"top 85%"},onUpdate:()=>el.textContent=Math.floor(obj.v).toLocaleString("en-IN")});
+    });
+
+    gsap.from(".category-anim",{y:40,opacity:0,stagger:.12,duration:.8,scrollTrigger:{trigger:".category-anim",start:"top 85%"}});
+    document.querySelectorAll(".category-card").forEach((card)=>{
+      card.addEventListener("mouseenter",()=>gsap.to(card,{y:-8,scale:1.02,boxShadow:"0 20px 38px rgba(0,0,0,.2)",borderColor:"#000000",duration:.25}));
+      card.addEventListener("mouseleave",()=>gsap.to(card,{y:0,scale:1,boxShadow:"0 14px 32px rgba(0,0,0,.12)",borderColor:"#dcdcdc",duration:.25}));
+    });
+
+    gsap.utils.toArray(".section-content-item").forEach((el)=>gsap.from(el,{y:60,opacity:0,duration:.85,scrollTrigger:{trigger:el,start:"top 80%"}}));
+  </script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,520 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products Catalog | Aarush Enterprises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{--primary:#000000;--accent:#000000;--accent-light:#ffffff;--white:#fff;--gray-light:#F4F6F9;--success:#000000;--text:#111111;}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"DM Sans",sans-serif;color:var(--text);background:#fff}
+    h1,h2,h3,h4,h5,h6{font-family:"Playfair Display",serif}
+    .navbar{transition:all .35s ease}.navbar.is-solid{background:rgba(0,0,0,.96)!important;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:grid;place-items:center;color:var(--primary);font-weight:800}
+    .btn-wa{background:var(--success);border-color:var(--success);color:#fff;font-weight:700}.btn-wa:hover{background:#1f1f1f;border-color:#1f1f1f;color:#fff}
+    .hero{padding:140px 0 60px;background:linear-gradient(130deg,#000000,#1a1a1a);color:#fff}
+    .sticky-tools{position:sticky;top:74px;z-index:1010;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+    .filterbar{background:#fff;border:1px solid #e7e7e7;border-radius:16px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+    .filter-top{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:10px;align-items:center}
+    .filter-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .chip-wrap{display:flex;flex-wrap:wrap;gap:8px}
+    .chip-input{position:absolute;opacity:0;pointer-events:none}
+    .chip-label{display:inline-flex;align-items:center;gap:6px;border:1px solid #d8d8d8;background:#fff;border-radius:999px;padding:.42rem .72rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s ease}
+    .chip-input:checked+.chip-label{background:#111;color:#fff;border-color:#111}
+    .chip-label .count{opacity:.75;font-weight:600}
+    .product-card{background:#fff;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.1);border:1px solid #e9eef6;overflow:hidden;height:100%;position:relative}
+    .product-card{cursor:pointer}
+    .thumb{height:220px;background:#F8F9FA;padding:16px;position:relative}
+    .thumb img{width:100%;height:100%;object-fit:contain}
+    .cat-badge,.stock-badge{position:absolute;top:10px;font-size:.72rem;padding:.35rem .5rem;border-radius:999px}
+    .cat-badge{left:10px}
+    .stock-badge{right:10px}
+    .cat-paper{background:#f2f2f2;color:#000}.cat-plastic{background:#f2f2f2;color:#000}.cat-cleaning{background:#f2f2f2;color:#000}.cat-kitchen{background:#f2f2f2;color:#000}.cat-pack{background:#f2f2f2;color:#000}.cat-tissue{background:#f2f2f2;color:#000}
+    .in-stock{background:#efefef;color:#000}.out-stock{background:#d9d9d9;color:#000}
+    .product-card .body{padding:14px}
+    .name{font-weight:800;line-height:1.25;min-height:44px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .desc{font-size:.85rem;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pack-badge{font-size:.72rem}
+    .sku{font-size:.76rem;color:#6b7280;font-weight:700;letter-spacing:.2px}
+    .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+    .meta-item{background:#f7f7f7;border-radius:10px;padding:8px}
+    .meta-label{font-size:.72rem;color:#666}
+    .meta-value{font-size:.8rem;font-weight:700;color:#111}
+    .view-link{font-size:.8rem;font-weight:700;text-decoration:underline;color:#111}
+    .price{font-size:1.35rem;font-weight:800;color:var(--accent)}
+    .qty{display:flex;align-items:center;border:1px solid #d7dfec;border-radius:12px;overflow:hidden}
+    .qty button{width:34px;height:34px;border:0;background:#f4f7fb}.qty input{width:42px;height:34px;border:0;text-align:center;font-weight:700}
+    .btn-add{background:var(--primary);color:#fff;border:1px solid var(--primary);font-weight:700}.btn-add:hover{background:var(--accent);border-color:var(--accent);color:var(--primary)}
+    .fab-cart{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;background:var(--primary);color:#fff;z-index:1080;box-shadow:0 15px 25px rgba(0,0,0,.28)}
+    .fab-cart .count{position:absolute;top:-2px;right:-2px;background:#000;color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:.75rem;display:grid;place-items:center}
+    .line-item{display:flex;gap:10px;border:1px solid #e8edf5;border-radius:12px;padding:8px;margin-bottom:8px}
+    .line-item img{width:40px;height:40px;object-fit:contain;background:#f8f9fa;border-radius:8px}
+    .result-chip{font-weight:700}
+    .section-content{padding:44px 0}
+    .clear-btn{font-size:.85rem}
+    .toast-wrap{position:fixed;top:86px;right:12px;z-index:1200}
+    .product-modal-img{width:100%;height:380px;object-fit:contain;background:#f7f8fa;border-radius:12px;padding:14px}
+    .thumb-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .thumb-btn{border:1px solid #ddd;border-radius:10px;background:#fff;padding:4px}
+    .thumb-btn.active{border-color:#111}
+    .thumb-btn img{width:100%;height:72px;object-fit:contain;background:#f8f9fa;border-radius:8px}
+    .detail-list{list-style:none;padding-left:0;margin:0;display:grid;gap:8px}
+    .detail-list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e1e1e1;padding-bottom:6px}
+    .text-warning,.text-warning-emphasis{color:#000 !important}
+    .text-success{color:#000 !important}
+    .border-warning{border-color:#000 !important}
+    .alert-warning{background:#f2f2f2;color:#000;border-color:#d9d9d9}
+    @media (max-width:991.98px){
+      .hero{padding-top:110px}
+      .sticky-tools{position:static;top:auto;z-index:auto;box-shadow:none}
+      .sticky-tools.py-3{padding-top:.75rem!important;padding-bottom:.5rem!important}
+      .filterbar{padding:10px}
+      .filter-top{grid-template-columns:1fr 1fr}
+      .filter-top .search-wrap{grid-column:1/-1}
+      .filter-top .result-chip{grid-column:1/-1}
+      .filter-bottom{display:none}
+      .section-content{padding-top:18px}
+      .product-modal-img{height:280px}
+    }
+  </style>
+</head>
+<body>
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><span class="brand-mark"><i class="fa-solid fa-box"></i></span><span class="fw-bold">Aarush Enterprises</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-wa" href="https://wa.me/919921260647" target="_blank"><i class="fa-brands fa-whatsapp me-1"></i>Order on WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container text-center">
+      <h1>Products Catalog</h1>
+      <p class="mb-0">Bulk supplies for hotels, restaurants, and cafes.</p>
+    </div>
+  </header>
+
+  <div class="sticky-tools py-3">
+    <div class="container">
+      <div class="filterbar">
+        <div class="filter-top">
+          <div class="search-wrap"><input id="searchInput" class="form-control" placeholder="Search products by name, pack size, or use case"></div>
+          <div><select id="sortSelect" class="form-select"><option value="default">Sort: Default</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="newest">Newest</option></select></div>
+          <div>
+            <label class="form-label fw-semibold mb-1">Max Price <span id="priceLabel">₹1000</span></label>
+            <input id="priceRange" type="range" class="form-range m-0" min="0" max="1000" step="10" value="1000">
+          </div>
+          <div class="form-check form-switch m-0"><input id="stockOnly" class="form-check-input" type="checkbox"><label class="form-check-label">In Stock</label></div>
+          <div class="d-flex gap-2">
+            <button id="clearFilters" class="btn btn-outline-secondary clear-btn">Reset</button>
+            <button class="btn btn-outline-dark d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileFilters">More</button>
+          </div>
+          <span class="result-chip text-lg-end"><span id="resultCount">0</span> products</span>
+        </div>
+        <div class="filter-bottom">
+          <strong class="small pt-1">Categories:</strong>
+          <div id="categoryFilters" class="chip-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-content bg-light">
+    <div class="container">
+      <div class="row g-4" id="productGrid"></div>
+    </div>
+  </section>
+
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileFilters">
+    <div class="offcanvas-header"><h5 class="offcanvas-title">Filters</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body">
+      <div id="categoryFiltersMobile" class="chip-wrap mb-3"></div>
+      <hr>
+      <label class="form-label fw-semibold">Price Range: <span id="priceLabelMobile">₹1000</span></label>
+      <input id="priceRangeMobile" type="range" class="form-range" min="0" max="1000" step="10" value="1000">
+      <div class="form-check form-switch mt-2"><input id="stockOnlyMobile" class="form-check-input" type="checkbox"><label class="form-check-label">In Stock</label></div>
+      <button id="clearFiltersMobile" class="btn btn-sm btn-outline-secondary mt-3">Clear All Filters</button>
+    </div>
+  </div>
+
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="pmName" class="modal-title fw-bold">Product Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <img id="pmMainImg" class="product-modal-img" src="" alt="Product preview">
+              <div id="pmThumbRail" class="thumb-rail mt-2"></div>
+            </div>
+            <div class="col-lg-5">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span id="pmCat" class="badge text-bg-light"></span>
+                <span id="pmStock" class="badge"></span>
+              </div>
+              <p id="pmDesc" class="text-secondary mb-3"></p>
+              <ul class="detail-list mb-3">
+                <li><span>SKU</span><strong id="pmSku"></strong></li>
+                <li><span>Pack Size</span><strong id="pmPack"></strong></li>
+                <li><span>Unit Price</span><strong id="pmPrice"></strong></li>
+                <li><span>Available For</span><strong>Hotels, Restaurants, Cafes</strong></li>
+              </ul>
+              <h6 class="mb-2">Why this product</h6>
+              <ul id="pmFeatures" class="mb-3"></ul>
+              <button id="pmAddBtn" type="button" class="btn btn-wa w-100">Add To Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="cartFab" class="fab-cart" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas"><i class="fa-solid fa-cart-shopping"></i><span id="cartCount" class="count">0</span></button>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header bg-dark text-white"><h5 class="offcanvas-title">Order Cart</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body">
+      <div id="cartLines"></div>
+      <div class="d-flex justify-content-between mb-3"><strong>Total</strong><strong id="cartTotal">₹0</strong></div>
+      <form id="orderForm" novalidate>
+        <div class="mb-2"><label class="form-label">Full Name *</label><input id="fullName" class="form-control" required><div class="invalid-feedback">Please enter full name.</div></div>
+        <div class="mb-2"><label class="form-label">Phone Number *</label><input id="phone" class="form-control" required><div class="invalid-feedback">Please enter phone number.</div></div>
+        <div class="mb-2"><label class="form-label">Business Name *</label><input id="business" class="form-control" placeholder="Hotel/Restaurant/Cafe name" required><div class="invalid-feedback">Please enter business name.</div></div>
+        <div class="mb-2"><label class="form-label">Delivery Address *</label><textarea id="address" class="form-control" rows="2" required></textarea><div class="invalid-feedback">Please enter delivery address.</div></div>
+        <div class="mb-3"><label class="form-label">Order Notes</label><textarea id="notes" class="form-control" rows="2"></textarea></div>
+        <button type="submit" class="btn btn-wa w-100"><i class="fa-brands fa-whatsapp me-1"></i>Send Order via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap">
+    <div id="successToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+      <div class="d-flex"><div class="toast-body">Order sent! We'll confirm shortly on WhatsApp.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+    </div>
+  </div>
+
+  <footer class="pt-5 pb-2" style="background:#000000;color:#ffffff">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-3"><h5>Aarush Enterprises</h5><p class="mb-0">Your Trusted Hospitality Supply Partner</p></div>
+        <div class="col-lg-2 col-6"><h6>Quick Links</h6><a class="d-block text-decoration-none text-light-emphasis mb-1" href="index.html">Home</a><a class="d-block text-decoration-none text-light-emphasis mb-1" href="about.html">About</a><a class="d-block text-decoration-none text-light-emphasis mb-1" href="services.html">Services</a><a class="d-block text-decoration-none text-light-emphasis" href="contact.html">Contact</a></div>
+        <div class="col-lg-3 col-6"><h6>Top Products</h6><div>Paper Cups</div><div>Plastic Glasses</div><div>Food Containers</div><div>Dishwash</div><div>Silver Foil</div><div>Napkins</div></div>
+        <div class="col-lg-4"><h6>Contact</h6><div>123 Market Road, Mumbai, India</div><div>+91 99212 60647</div><div>sales@aarushenterprises.in</div><a href="https://wa.me/919921260647" class="text-decoration-none text-light">WhatsApp Chat</a></div>
+      </div>
+      <hr class="border-secondary"><div class="text-center small">© 2025 Aarush Enterprises. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    // CHANGE WHATSAPP NUMBER ABOVE
+    const WHATSAPP_NUMBER = "919921260647";
+    const PLACEHOLDER = "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage unavailable%3C/text%3E%3C/svg%3E";
+    gsap.registerPlugin(ScrollTrigger);
+
+    const PRODUCTS = [
+      {id:1,name:"Paper Cups 100ml (100 pcs pack)",price:450,category:"Paper Products",img:"https://loremflickr.com/800/600/paper,cup?lock=1001",desc:"Disposable paper cups, 100ml, ideal for tea/coffee service.",pack:"Pack of 100",stock:true},
+      {id:2,name:"Paper Cups 200ml (100 pcs pack)",price:550,category:"Paper Products",img:"https://loremflickr.com/800/600/paper,coffee,cup?lock=1002",desc:"200ml ripple paper cups with insulation for hot beverages.",pack:"Pack of 100",stock:true},
+      {id:3,name:"Paper Plates 7-inch Round (50 pcs)",price:380,category:"Paper Products",img:"https://loremflickr.com/800/600/paper,plate?lock=1003",desc:"Round disposable paper plates with food-safe coating.",pack:"Pack of 50",stock:true},
+      {id:4,name:"Paper Plates 10-inch (25 pcs)",price:420,category:"Paper Products",img:"https://loremflickr.com/800/600/disposable,plate?lock=1004",desc:"Large 10-inch paper plates, microwave safe.",pack:"Pack of 25",stock:true},
+      {id:5,name:"Paper Straws (200 pcs)",price:299,category:"Paper Products",img:"https://loremflickr.com/800/600/paper,straw?lock=1005",desc:"Eco-friendly paper straws, assorted colors.",pack:"Pack of 200",stock:true},
+      {id:6,name:"Brown Paper Bags (100 pcs)",price:350,category:"Paper Products",img:"https://loremflickr.com/800/600/kraft,paper,bag?lock=1006",desc:"Kraft paper carry bags with handle.",pack:"Pack of 100",stock:true},
+      {id:7,name:"Plastic Glasses 200ml (100 pcs)",price:320,category:"Plastic Ware",img:"https://loremflickr.com/800/600/plastic,cup?lock=1007",desc:"Crystal clear BPA-free disposable glasses.",pack:"Pack of 100",stock:true},
+      {id:8,name:"Plastic Glasses 300ml (100 pcs)",price:380,category:"Plastic Ware",img:"https://loremflickr.com/800/600/plastic,drinking,glass?lock=1008",desc:"Heavy-duty clear plastic glasses for juices.",pack:"Pack of 100",stock:true},
+      {id:9,name:"Plastic Containers 500ml with Lid (50 pcs)",price:650,category:"Plastic Ware",img:"https://loremflickr.com/800/600/food,plastic,container?lock=1009",desc:"Airtight microwaveable food containers.",pack:"Pack of 50",stock:true},
+      {id:10,name:"Plastic Containers 1000ml with Lid (25 pcs)",price:850,category:"Plastic Ware",img:"https://loremflickr.com/800/600/meal,prep,container?lock=1010",desc:"Large 1-litre stackable containers.",pack:"Pack of 25",stock:true},
+      {id:11,name:"Plastic Spoons (100 pcs)",price:180,category:"Plastic Ware",img:"https://loremflickr.com/800/600/plastic,spoon?lock=1011",desc:"Durable disposable food-grade spoons.",pack:"Pack of 100",stock:true},
+      {id:12,name:"Plastic Forks (100 pcs)",price:180,category:"Plastic Ware",img:"https://loremflickr.com/800/600/plastic,fork?lock=1012",desc:"Heavy-duty disposable plastic forks.",pack:"Pack of 100",stock:false},
+      {id:13,name:"Phenyl Concentrate (5 Litres)",price:480,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/cleaning,liquid,bottle?lock=1013",desc:"Industrial-grade disinfectant for floors and surfaces.",pack:"5 Litres",stock:true},
+      {id:14,name:"Dishwash Liquid (5 Litres)",price:420,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/dishwashing,liquid?lock=1014",desc:"Commercial dishwash liquid for tough grease.",pack:"5 Litres",stock:true},
+      {id:15,name:"Handwash Liquid (5 Litres)",price:390,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/handwash,soap,bottle?lock=1015",desc:"Antibacterial handwash refill pack.",pack:"5 Litres",stock:true},
+      {id:16,name:"Floor Cleaner (5 Litres)",price:350,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/floor,cleaner,bottle?lock=1016",desc:"Multi-surface anti-bacterial cleaner.",pack:"5 Litres",stock:true},
+      {id:17,name:"Hand Sanitizer (1 Litre)",price:280,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/hand,sanitizer,bottle?lock=1017",desc:"70% alcohol sanitizer with pump bottle.",pack:"1 Litre",stock:true},
+      {id:18,name:"Toilet Cleaner (1 Litre)",price:220,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/toilet,cleaner,bottle?lock=1018",desc:"Thick gel cleaner for stain removal.",pack:"1 Litre",stock:false},
+      {id:19,name:"Wooden Spoons (50 pcs)",price:250,category:"Kitchen Essentials",img:"https://loremflickr.com/800/600/wooden,spoon?lock=1019",desc:"Birchwood disposable spoons.",pack:"Pack of 50",stock:true},
+      {id:20,name:"Wooden Forks (50 pcs)",price:250,category:"Kitchen Essentials",img:"https://loremflickr.com/800/600/wooden,fork?lock=1020",desc:"Natural birchwood disposable forks.",pack:"Pack of 50",stock:true},
+      {id:21,name:"Wooden Coffee Stirrers (200 pcs)",price:180,category:"Kitchen Essentials",img:"https://loremflickr.com/800/600/coffee,stirrer,wooden?lock=1021",desc:"Wooden stirrers for coffee/tea service.",pack:"Pack of 200",stock:true},
+      {id:22,name:"Bamboo Skewers (100 pcs)",price:150,category:"Kitchen Essentials",img:"https://loremflickr.com/800/600/bamboo,skewers?lock=1022",desc:"20cm bamboo skewers for grilling.",pack:"Pack of 100",stock:true},
+      {id:23,name:"Silver Aluminium Foil Roll (9 inch x 100m)",price:680,category:"Packaging & Foils",img:"https://loremflickr.com/800/600/aluminium,foil,roll?lock=1023",desc:"Heavy-duty food-safe heat-resistant foil.",pack:"1 Roll",stock:true},
+      {id:24,name:"Cling Wrap Film Roll (12 inch x 100m)",price:450,category:"Packaging & Foils",img:"https://loremflickr.com/800/600/plastic,wrap,roll?lock=1024",desc:"Airtight PVC cling wrap for freshness.",pack:"1 Roll",stock:true},
+      {id:25,name:"Butter Paper / Baking Parchment Roll",price:320,category:"Packaging & Foils",img:"https://loremflickr.com/800/600/baking,parchment,paper?lock=1025",desc:"Non-stick grease-resistant baking paper.",pack:"1 Roll",stock:true},
+      {id:26,name:"Zip Lock Bags (100 pcs)",price:280,category:"Packaging & Foils",img:"https://loremflickr.com/800/600/ziplock,bag?lock=1026",desc:"Resealable BPA-free zip lock bags.",pack:"Pack of 100",stock:true},
+      {id:27,name:"Facial Tissue Box (200 pulls)",price:120,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/tissue,box?lock=1027",desc:"Soft 2-ply facial tissue box.",pack:"200 pulls",stock:true},
+      {id:28,name:"Kitchen Tissue Roll 2-ply (6 pack)",price:280,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/paper,towel,roll?lock=1028",desc:"Extra absorbent kitchen tissue rolls.",pack:"Pack of 6",stock:true},
+      {id:29,name:"Table Napkins (100 pcs)",price:160,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/paper,napkin?lock=1029",desc:"2-ply disposable table napkins.",pack:"Pack of 100",stock:true},
+      {id:30,name:"Wet Wipes / Moist Towelettes (100 pcs)",price:220,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/wet,wipes?lock=1030",desc:"Pre-moistened antibacterial wet wipes.",pack:"Pack of 100",stock:true}
+    ];
+    const categories = ["Paper Products","Plastic Ware","Cleaning Supplies","Kitchen Essentials","Packaging & Foils","Tissues & Wipes"];
+    const catClass = {"Paper Products":"cat-paper","Plastic Ware":"cat-plastic","Cleaning Supplies":"cat-cleaning","Kitchen Essentials":"cat-kitchen","Packaging & Foils":"cat-pack","Tissues & Wipes":"cat-tissue"};
+    const CART = {};
+
+    const nav = document.getElementById("mainNav");
+    ScrollTrigger.create({start:80,onUpdate:self=>nav.classList.toggle("is-solid",self.scroll()>80)});
+
+    const categoryFilters = document.getElementById("categoryFilters");
+    const categoryFiltersMobile = document.getElementById("categoryFiltersMobile");
+    function renderCategoryChecks(container,prefix){
+      container.innerHTML = categories.map(cat=>{
+        const count = PRODUCTS.filter(p=>p.category===cat).length;
+        const safeId = (prefix + cat).replace(/[^a-zA-Z0-9_-]/g,"-");
+        return `<div><input class="chip-input cat-check ${prefix}" type="checkbox" value="${cat}" id="${safeId}" checked><label class="chip-label" for="${safeId}">${cat}<span class="count">${count}</span></label></div>`;
+      }).join("");
+    }
+    renderCategoryChecks(categoryFilters,"d-");
+    renderCategoryChecks(categoryFiltersMobile,"m-");
+
+    const productGrid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const priceRange = document.getElementById("priceRange");
+    const priceRangeMobile = document.getElementById("priceRangeMobile");
+    const priceLabel = document.getElementById("priceLabel");
+    const priceLabelMobile = document.getElementById("priceLabelMobile");
+    const stockOnly = document.getElementById("stockOnly");
+    const stockOnlyMobile = document.getElementById("stockOnlyMobile");
+    const resultCount = document.getElementById("resultCount");
+    const productModalEl = document.getElementById("productModal");
+    const productModal = new bootstrap.Modal(productModalEl);
+    let activeModalProductId = null;
+
+    function syncChecks(sourceClass,targetClass){
+      document.querySelectorAll("."+sourceClass).forEach(cb=>cb.addEventListener("change",()=>{
+        const twin = document.querySelector("."+targetClass+"[value='"+cb.value+"']"); if(twin) twin.checked = cb.checked; filterAndRender();
+      }));
+    }
+    syncChecks("d-","m-"); syncChecks("m-","d-");
+    function syncControls(a,b,prop="value"){a.addEventListener("input",()=>{b[prop]=a[prop];filterAndRender()});a.addEventListener("change",()=>{b[prop]=a[prop];filterAndRender()});}
+    syncControls(priceRange,priceRangeMobile); syncControls(priceRangeMobile,priceRange);
+    syncControls(stockOnly,stockOnlyMobile,"checked"); syncControls(stockOnlyMobile,stockOnly,"checked");
+
+    function activeCats(){return [...document.querySelectorAll(".d-:checked")].map(el=>el.value);}
+    function inr(v){return "₹"+v.toLocaleString("en-IN");}
+
+    function getFiltered(){
+      const search = searchInput.value.trim().toLowerCase();
+      const cats = activeCats();
+      let list = PRODUCTS.filter(p => cats.includes(p.category) && p.price<=Number(priceRange.value) && (!stockOnly.checked || p.stock) && (p.name.toLowerCase().includes(search)||p.desc.toLowerCase().includes(search)));
+      if(sortSelect.value==="low") list.sort((a,b)=>a.price-b.price);
+      if(sortSelect.value==="high") list.sort((a,b)=>b.price-a.price);
+      if(sortSelect.value==="newest") list.sort((a,b)=>b.id-a.id);
+      return list;
+    }
+
+    function cardHTML(p){
+      return `<div class="col-xl-3 col-lg-4 col-md-6 col-12">
+        <div class="product-card reveal-card" data-id="${p.id}">
+          <div class="thumb">
+            <span class="cat-badge ${catClass[p.category]}">${p.category}</span>
+            <span class="stock-badge ${p.stock?"in-stock":"out-stock"}">${p.stock?"In Stock":"Out of Stock"}</span>
+            <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src='${PLACEHOLDER}';">
+          </div>
+          <div class="body">
+            <div class="sku">SKU: AE-${String(p.id).padStart(4,"0")}</div>
+            <div class="name mb-1">${p.name}</div>
+            <div class="desc mb-2">${p.desc}</div>
+            <div class="meta-grid">
+              <div class="meta-item"><div class="meta-label">Pack Size</div><div class="meta-value">${p.pack}</div></div>
+              <div class="meta-item"><div class="meta-label">Category</div><div class="meta-value">${p.category}</div></div>
+            </div>
+            <div class="price mb-2">${inr(p.price)}</div>
+            <div class="d-flex gap-2 align-items-center mb-2">
+              <div class="qty"><button type="button" class="q-minus">-</button><input class="q-input" value="1"><button type="button" class="q-plus">+</button></div>
+              <button class="btn btn-add flex-grow-1 add-btn" ${p.stock?"":"disabled"}>Add to Order</button>
+            </div>
+            <span class="view-link">View full product profile</span>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function filterAndRender(){
+      const list = getFiltered();
+      productGrid.innerHTML = list.map(cardHTML).join("") || `<div class="col-12"><div class="alert alert-warning">No matching products found.</div></div>`;
+      resultCount.textContent = list.length;
+      priceLabel.textContent = inr(Number(priceRange.value)); priceLabelMobile.textContent = inr(Number(priceRange.value));
+      bindCardEvents();
+      gsap.from(".reveal-card",{y:30,opacity:0,stagger:.06,duration:.45,ease:"power2.out",scrollTrigger:{trigger:"#productGrid",start:"top 86%"}});
+    }
+
+    function bindCardEvents(){
+      document.querySelectorAll(".product-card").forEach(card=>{
+        card.addEventListener("mouseenter",()=>gsap.to(card,{y:-8,boxShadow:"0 20px 36px rgba(0,0,0,.2)",duration:.2}));
+        card.addEventListener("mouseleave",()=>gsap.to(card,{y:0,boxShadow:"0 12px 28px rgba(0,0,0,.1)",duration:.2}));
+        card.addEventListener("click",(e)=>{
+          if(e.target.closest(".add-btn,.qty,.q-minus,.q-plus,.q-input")) return;
+          openProductModal(Number(card.dataset.id));
+        });
+      });
+      document.querySelectorAll(".q-minus").forEach(btn=>btn.addEventListener("click",()=>{const i=btn.parentElement.querySelector(".q-input");i.value=Math.max(1,Number(i.value||1)-1)}));
+      document.querySelectorAll(".q-plus").forEach(btn=>btn.addEventListener("click",()=>{const i=btn.parentElement.querySelector(".q-input");i.value=Math.max(1,Number(i.value||1)+1)}));
+      document.querySelectorAll(".q-input").forEach(i=>i.addEventListener("input",()=>{i.value=String(Math.max(1,Number(String(i.value).replace(/\D/g,"")||1)))}));
+      document.querySelectorAll(".add-btn").forEach(btn=>btn.addEventListener("click",(e)=>{
+        const card = e.target.closest(".product-card");
+        const id = Number(card.dataset.id); const qty = Math.max(1,Number(card.querySelector(".q-input").value||1));
+        CART[id]=(CART[id]||0)+qty; renderCart(); flyToCart(card.querySelector("img"),document.getElementById("cartFab"));
+      }));
+    }
+
+    function getGalleryShots(p){
+      const q = p.name.toLowerCase();
+      let key = "product";
+      if(q.includes("cup")) key = "paper,cup";
+      else if(q.includes("plate")) key = "paper,plate";
+      else if(q.includes("straw")) key = "paper,straw";
+      else if(q.includes("bag")) key = "kraft,paper,bag";
+      else if(q.includes("glass")) key = "plastic,glass";
+      else if(q.includes("container")) key = "food,container";
+      else if(q.includes("spoon")) key = q.includes("wooden") ? "wooden,spoon" : "plastic,spoon";
+      else if(q.includes("fork")) key = q.includes("wooden") ? "wooden,fork" : "plastic,fork";
+      else if(q.includes("phenyl") || q.includes("cleaner")) key = "cleaning,liquid,bottle";
+      else if(q.includes("dishwash")) key = "dishwashing,liquid";
+      else if(q.includes("handwash")) key = "handwash,soap,bottle";
+      else if(q.includes("sanitizer")) key = "sanitizer,bottle";
+      else if(q.includes("foil")) key = "aluminium,foil,roll";
+      else if(q.includes("cling")) key = "plastic,wrap,roll";
+      else if(q.includes("parchment") || q.includes("butter paper")) key = "baking,parchment,paper";
+      else if(q.includes("zip lock")) key = "ziplock,bag";
+      else if(q.includes("tissue")) key = "tissue,box";
+      else if(q.includes("napkin")) key = "paper,napkin";
+      else if(q.includes("wet wipes")) key = "wet,wipes";
+      else if(q.includes("skewers")) key = "bamboo,skewers";
+      const base = p.id * 10;
+      return [
+        {label:"Front",url:`https://loremflickr.com/1000/800/${key}?lock=${base+1}`},
+        {label:"Left Side",url:`https://loremflickr.com/1000/800/${key},side?lock=${base+2}`},
+        {label:"Right Side",url:`https://loremflickr.com/1000/800/${key},angle?lock=${base+3}`},
+        {label:"Back/Detail",url:`https://loremflickr.com/1000/800/${key},packaging?lock=${base+4}`}
+      ];
+    }
+
+    function openProductModal(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      activeModalProductId = id;
+      const shots = getGalleryShots(p);
+      const pmMainImg = document.getElementById("pmMainImg");
+      const pmThumbRail = document.getElementById("pmThumbRail");
+      document.getElementById("pmName").textContent = p.name;
+      document.getElementById("pmCat").textContent = p.category;
+      const pmStock = document.getElementById("pmStock");
+      pmStock.textContent = p.stock ? "In Stock" : "Out of Stock";
+      pmStock.className = `badge ${p.stock ? "text-bg-success" : "text-bg-secondary"}`;
+      document.getElementById("pmDesc").textContent = p.desc;
+      document.getElementById("pmSku").textContent = `AE-${String(p.id).padStart(4,"0")}`;
+      document.getElementById("pmPack").textContent = p.pack;
+      document.getElementById("pmPrice").textContent = inr(p.price);
+      const features = [
+        `Commercial-grade supply item for ${p.category.toLowerCase()}.`,
+        `Pack format: ${p.pack}.`,
+        p.stock ? "Ready for immediate dispatch." : "Currently marked out of stock."
+      ];
+      document.getElementById("pmFeatures").innerHTML = features.map(f=>`<li>${f}</li>`).join("");
+      pmMainImg.src = shots[0].url;
+      pmMainImg.alt = `${p.name} - ${shots[0].label}`;
+      pmMainImg.onerror = ()=>{pmMainImg.src = PLACEHOLDER;};
+      pmThumbRail.innerHTML = shots.map((s,i)=>`<button class="thumb-btn ${i===0?"active":""}" type="button" data-url="${s.url}" data-label="${s.label}"><img src="${s.url}" alt="${p.name} ${s.label}" onerror="this.onerror=null;this.src='${PLACEHOLDER}';"></button>`).join("");
+      pmThumbRail.querySelectorAll(".thumb-btn").forEach(btn=>btn.addEventListener("click",()=>{
+        pmThumbRail.querySelectorAll(".thumb-btn").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        pmMainImg.src = btn.dataset.url;
+        pmMainImg.alt = `${p.name} - ${btn.dataset.label}`;
+      }));
+      const pmAddBtn = document.getElementById("pmAddBtn");
+      pmAddBtn.disabled = !p.stock;
+      pmAddBtn.textContent = p.stock ? "Add To Order" : "Out Of Stock";
+      productModal.show();
+    }
+
+    function flyToCart(img,cart){
+      const from = img.getBoundingClientRect(); const to = cart.getBoundingClientRect();
+      const clone = img.cloneNode(true); clone.style.position="fixed"; clone.style.left=from.left+"px"; clone.style.top=from.top+"px"; clone.style.width=from.width+"px"; clone.style.height=from.height+"px"; clone.style.zIndex="1300"; clone.style.pointerEvents="none"; clone.style.borderRadius="12px"; document.body.appendChild(clone);
+      gsap.to(clone,{left:to.left+10,top:to.top+10,width:20,height:20,opacity:.35,duration:.7,ease:"power2.inOut",onComplete:()=>clone.remove()});
+      gsap.fromTo("#cartCount",{scale:1},{scale:1.35,yoyo:true,repeat:1,duration:.2});
+    }
+
+    const cartCount = document.getElementById("cartCount"), cartLines = document.getElementById("cartLines"), cartTotal = document.getElementById("cartTotal");
+    function renderCart(){
+      const ids = Object.keys(CART).map(Number); const rows = ids.map(id=>({p:PRODUCTS.find(x=>x.id===id),qty:CART[id]}));
+      const totalQty = rows.reduce((s,r)=>s+r.qty,0), total = rows.reduce((s,r)=>s+r.p.price*r.qty,0);
+      cartCount.textContent = totalQty; cartTotal.textContent = inr(total);
+      cartLines.innerHTML = rows.length?rows.map(r=>`<div class="line-item"><img src="${r.p.img}" alt="${r.p.name}" onerror="this.onerror=null;this.src='${PLACEHOLDER}';"><div class="flex-grow-1"><div class="small fw-semibold">${r.p.name}</div><div class="small text-secondary">x${r.qty} | ${inr(r.p.price*r.qty)}</div></div><button class="btn btn-sm btn-link text-danger remove-line" data-id="${r.p.id}"><i class="fa-solid fa-trash"></i></button></div>`).join(""):'<p class="text-secondary">Your cart is empty.</p>';
+      document.querySelectorAll(".remove-line").forEach(b=>b.addEventListener("click",()=>{delete CART[Number(b.dataset.id)];renderCart();}));
+    }
+
+    document.getElementById("pmAddBtn").addEventListener("click",()=>{
+      if(!activeModalProductId) return;
+      const p = PRODUCTS.find(x=>x.id===activeModalProductId);
+      if(!p || !p.stock) return;
+      CART[activeModalProductId] = (CART[activeModalProductId]||0) + 1;
+      renderCart();
+      productModal.hide();
+      gsap.fromTo("#cartCount",{scale:1},{scale:1.35,yoyo:true,repeat:1,duration:.2});
+    });
+
+    function applyCategoryFromURL(){
+      const q = new URLSearchParams(location.search).get("category");
+      if(!q) return;
+      document.querySelectorAll(".d-,.m-").forEach(c=>c.checked=false);
+      document.querySelectorAll(".d-[value='"+q+"'],.m-[value='"+q+"']").forEach(c=>c.checked=true);
+    }
+
+    document.getElementById("clearFilters").addEventListener("click",()=>{searchInput.value="";sortSelect.value="default";priceRange.value=1000;priceRangeMobile.value=1000;stockOnly.checked=false;stockOnlyMobile.checked=false;document.querySelectorAll(".d-,.m-").forEach(c=>c.checked=true);filterAndRender();});
+    document.getElementById("clearFiltersMobile").addEventListener("click",()=>document.getElementById("clearFilters").click());
+    [searchInput,sortSelect,priceRange,stockOnly].forEach(el=>{el.addEventListener("input",filterAndRender);el.addEventListener("change",filterAndRender);});
+
+    const form = document.getElementById("orderForm"), toast = new bootstrap.Toast(document.getElementById("successToast"));
+    form.addEventListener("submit",(e)=>{
+      e.preventDefault();
+      if(Object.keys(CART).length===0){alert("Please add at least one product to cart.");return;}
+      if(!form.checkValidity()){form.classList.add("was-validated");return;}
+      const rows = Object.keys(CART).map(Number).map(id=>({p:PRODUCTS.find(x=>x.id===id),qty:CART[id]}));
+      const total = rows.reduce((s,r)=>s+r.p.price*r.qty,0);
+      const message =
+`AARUSH ENTERPRISES - NEW ORDER
+------------------------------
+Name: ${document.getElementById("fullName").value.trim()}
+Phone: ${document.getElementById("phone").value.trim()}
+Business: ${document.getElementById("business").value.trim()}
+Address: ${document.getElementById("address").value.trim()}
+------------------------------
+ORDER ITEMS:
+${rows.map(r=>`- ${r.p.name} x${r.qty} packs = ₹${(r.p.price*r.qty).toLocaleString("en-IN")}`).join("\n")}
+------------------------------
+TOTAL: ₹${total.toLocaleString("en-IN")}
+------------------------------
+Notes: ${document.getElementById("notes").value.trim()||"N/A"}
+Sent via AarushEnterprises.com`;
+      window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+      toast.show();
+      Object.keys(CART).forEach(k=>delete CART[k]); renderCart(); form.reset(); form.classList.remove("was-validated");
+    });
+
+    applyCategoryFromURL(); filterAndRender(); renderCart();
+    gsap.utils.toArray(".section-content").forEach(el=>gsap.from(el,{y:60,opacity:0,duration:.7,scrollTrigger:{trigger:el,start:"top 80%"}}));
+  </script>
+</body>
+</html>
+
+
+
+
+
+
