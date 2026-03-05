@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -119,7 +119,7 @@
           <div class="search-wrap"><input id="searchInput" class="form-control" placeholder="Search products by name, pack size, or use case"></div>
           <div><select id="sortSelect" class="form-select"><option value="default">Sort: Default</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="newest">Newest</option></select></div>
           <div>
-            <label class="form-label fw-semibold mb-1">Max Price <span id="priceLabel">?1000</span></label>
+            <label class="form-label fw-semibold mb-1">Max Price <span id="priceLabel">&#8377;1000</span></label>
             <input id="priceRange" type="range" class="form-range m-0" min="0" max="1000" step="10" value="1000">
           </div>
           <div class="form-check form-switch m-0"><input id="stockOnly" class="form-check-input" type="checkbox"><label class="form-check-label">In Stock</label></div>
@@ -148,7 +148,7 @@
     <div class="offcanvas-body">
       <div id="categoryFiltersMobile" class="chip-wrap mb-3"></div>
       <hr>
-      <label class="form-label fw-semibold">Price Range: <span id="priceLabelMobile">?1000</span></label>
+      <label class="form-label fw-semibold">Price Range: <span id="priceLabelMobile">&#8377;1000</span></label>
       <input id="priceRangeMobile" type="range" class="form-range" min="0" max="1000" step="10" value="1000">
       <div class="form-check form-switch mt-2"><input id="stockOnlyMobile" class="form-check-input" type="checkbox"><label class="form-check-label">In Stock</label></div>
       <button id="clearFiltersMobile" class="btn btn-sm btn-outline-secondary mt-3">Clear All Filters</button>
@@ -196,7 +196,7 @@
     <div class="offcanvas-header text-white" style="background:#1565c0"><h5 class="offcanvas-title">Order Cart</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
     <div class="offcanvas-body">
       <div id="cartLines"></div>
-      <div class="d-flex justify-content-between mb-3"><strong>Total</strong><strong id="cartTotal">?0</strong></div>
+      <div class="d-flex justify-content-between mb-3"><strong>Total</strong><strong id="cartTotal">&#8377;0</strong></div>
       <form id="orderForm" novalidate>
         <div class="mb-2"><label class="form-label">Full Name *</label><input id="fullName" class="form-control" required><div class="invalid-feedback">Please enter full name.</div></div>
         <div class="mb-2"><label class="form-label">Phone Number *</label><input id="phone" class="form-control" required><div class="invalid-feedback">Please enter phone number.</div></div>
@@ -222,7 +222,7 @@
         <div class="col-lg-3 col-6"><h6>Top Products</h6><div>Paper Cups</div><div>Plastic Glasses</div><div>Food Containers</div><div>Dishwash</div><div>Silver Foil</div><div>Napkins</div></div>
         <div class="col-lg-4"><h6>Contact</h6><div>Ganesh Nagar, Thergaon, Dange Chowk, Chinchwad 411033, Pune, Maharashtra</div><div>+91 99212 60647</div><div>sales@aarushenterprises.in</div><a href="https://wa.me/919921260647" class="text-decoration-none text-light">WhatsApp Chat</a></div>
       </div>
-      <hr class="border-secondary"><div class="text-center small">� 2025 Aarush Enterprises. All rights reserved.</div>
+      <hr class="border-secondary"><div class="text-center small">© 2025 Aarush Enterprises. All rights reserved.</div>
     </div>
   </footer>
 
@@ -236,48 +236,48 @@
     gsap.registerPlugin(ScrollTrigger);
 
     const PRODUCTS = [
-      {id:1,name:"Paper Cups 100ml (100 pcs pack)",price:450,category:"Paper Products",img:"https://loremflickr.com/800/600/paper,cup?lock=1001",desc:"Disposable paper cups, 100ml, ideal for tea/coffee service.",pack:"Pack of 100",stock:true},
-      {id:2,name:"Paper Cups 200ml (100 pcs pack)",price:550,category:"Paper Products",img:"https://loremflickr.com/800/600/paper,coffee,cup?lock=1002",desc:"200ml ripple paper cups with insulation for hot beverages.",pack:"Pack of 100",stock:true},
-      {id:3,name:"Paper Plates 7-inch Round (50 pcs)",price:380,category:"Paper Products",img:"https://loremflickr.com/800/600/paper,plate?lock=1003",desc:"Round disposable paper plates with food-safe coating.",pack:"Pack of 50",stock:true},
-      {id:4,name:"Paper Plates 10-inch (25 pcs)",price:420,category:"Paper Products",img:"https://loremflickr.com/800/600/disposable,plate?lock=1004",desc:"Large 10-inch paper plates, microwave safe.",pack:"Pack of 25",stock:true},
-      {id:5,name:"Paper Straws (200 pcs)",price:299,category:"Paper Products",img:"https://loremflickr.com/800/600/paper,straw?lock=1005",desc:"Eco-friendly paper straws, assorted colors.",pack:"Pack of 200",stock:true},
-      {id:6,name:"Brown Paper Bags (100 pcs)",price:350,category:"Paper Products",img:"https://loremflickr.com/800/600/kraft,paper,bag?lock=1006",desc:"Kraft paper carry bags with handle.",pack:"Pack of 100",stock:true},
-      {id:7,name:"Plastic Glasses 200ml (100 pcs)",price:320,category:"Plastic Ware",img:"https://loremflickr.com/800/600/plastic,cup?lock=1007",desc:"Crystal clear BPA-free disposable glasses.",pack:"Pack of 100",stock:true},
-      {id:8,name:"Plastic Glasses 300ml (100 pcs)",price:380,category:"Plastic Ware",img:"https://loremflickr.com/800/600/plastic,drinking,glass?lock=1008",desc:"Heavy-duty clear plastic glasses for juices.",pack:"Pack of 100",stock:true},
-      {id:9,name:"Plastic Containers 500ml with Lid (50 pcs)",price:650,category:"Plastic Ware",img:"https://loremflickr.com/800/600/food,plastic,container?lock=1009",desc:"Airtight microwaveable food containers.",pack:"Pack of 50",stock:true},
-      {id:10,name:"Plastic Containers 1000ml with Lid (25 pcs)",price:850,category:"Plastic Ware",img:"https://loremflickr.com/800/600/meal,prep,container?lock=1010",desc:"Large 1-litre stackable containers.",pack:"Pack of 25",stock:true},
-      {id:11,name:"Plastic Spoons (100 pcs)",price:180,category:"Plastic Ware",img:"https://loremflickr.com/800/600/plastic,spoon?lock=1011",desc:"Durable disposable food-grade spoons.",pack:"Pack of 100",stock:true},
-      {id:12,name:"Plastic Forks (100 pcs)",price:180,category:"Plastic Ware",img:"https://loremflickr.com/800/600/plastic,fork?lock=1012",desc:"Heavy-duty disposable plastic forks.",pack:"Pack of 100",stock:false},
-      {id:13,name:"Phenyl Concentrate (5 Litres)",price:480,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/cleaning,liquid,bottle?lock=1013",desc:"Industrial-grade disinfectant for floors and surfaces.",pack:"5 Litres",stock:true},
-      {id:14,name:"Dishwash Liquid (5 Litres)",price:420,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/dishwashing,liquid?lock=1014",desc:"Commercial dishwash liquid for tough grease.",pack:"5 Litres",stock:true},
-      {id:15,name:"Handwash Liquid (5 Litres)",price:390,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/handwash,soap,bottle?lock=1015",desc:"Antibacterial handwash refill pack.",pack:"5 Litres",stock:true},
-      {id:16,name:"Floor Cleaner (5 Litres)",price:350,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/floor,cleaner,bottle?lock=1016",desc:"Multi-surface anti-bacterial cleaner.",pack:"5 Litres",stock:true},
-      {id:17,name:"Hand Sanitizer (1 Litre)",price:280,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/hand,sanitizer,bottle?lock=1017",desc:"70% alcohol sanitizer with pump bottle.",pack:"1 Litre",stock:true},
-      {id:18,name:"Toilet Cleaner (1 Litre)",price:220,category:"Cleaning Supplies",img:"https://loremflickr.com/800/600/toilet,cleaner,bottle?lock=1018",desc:"Thick gel cleaner for stain removal.",pack:"1 Litre",stock:false},
-      {id:19,name:"Wooden Spoons (50 pcs)",price:250,category:"Kitchen Essentials",img:"https://loremflickr.com/800/600/wooden,spoon?lock=1019",desc:"Birchwood disposable spoons.",pack:"Pack of 50",stock:true},
-      {id:20,name:"Wooden Forks (50 pcs)",price:250,category:"Kitchen Essentials",img:"https://loremflickr.com/800/600/wooden,fork?lock=1020",desc:"Natural birchwood disposable forks.",pack:"Pack of 50",stock:true},
-      {id:21,name:"Wooden Coffee Stirrers (200 pcs)",price:180,category:"Kitchen Essentials",img:"https://loremflickr.com/800/600/coffee,stirrer,wooden?lock=1021",desc:"Wooden stirrers for coffee/tea service.",pack:"Pack of 200",stock:true},
-      {id:22,name:"Bamboo Skewers (100 pcs)",price:150,category:"Kitchen Essentials",img:"https://loremflickr.com/800/600/bamboo,skewers?lock=1022",desc:"20cm bamboo skewers for grilling.",pack:"Pack of 100",stock:true},
-      {id:23,name:"Silver Aluminium Foil Roll (9 inch x 100m)",price:680,category:"Packaging & Foils",img:"https://loremflickr.com/800/600/aluminium,foil,roll?lock=1023",desc:"Heavy-duty food-safe heat-resistant foil.",pack:"1 Roll",stock:true},
-      {id:24,name:"Cling Wrap Film Roll (12 inch x 100m)",price:450,category:"Packaging & Foils",img:"https://loremflickr.com/800/600/plastic,wrap,roll?lock=1024",desc:"Airtight PVC cling wrap for freshness.",pack:"1 Roll",stock:true},
-      {id:25,name:"Butter Paper / Baking Parchment Roll",price:320,category:"Packaging & Foils",img:"https://loremflickr.com/800/600/baking,parchment,paper?lock=1025",desc:"Non-stick grease-resistant baking paper.",pack:"1 Roll",stock:true},
-      {id:26,name:"Zip Lock Bags (100 pcs)",price:280,category:"Packaging & Foils",img:"https://loremflickr.com/800/600/ziplock,bag?lock=1026",desc:"Resealable BPA-free zip lock bags.",pack:"Pack of 100",stock:true},
-      {id:27,name:"Facial Tissue Box (200 pulls)",price:120,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/tissue,box?lock=1027",desc:"Soft 2-ply facial tissue box.",pack:"200 pulls",stock:true},
-      {id:28,name:"Kitchen Tissue Roll 2-ply (6 pack)",price:280,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/paper,towel,roll?lock=1028",desc:"Extra absorbent kitchen tissue rolls.",pack:"Pack of 6",stock:true},
-      {id:29,name:"Table Napkins (100 pcs)",price:160,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/paper,napkin?lock=1029",desc:"2-ply disposable table napkins.",pack:"Pack of 100",stock:true},
-      {id:30,name:"Wet Wipes / Moist Towelettes (100 pcs)",price:220,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/wet,wipes?lock=1030",desc:"Pre-moistened antibacterial wet wipes.",pack:"Pack of 100",stock:true}
+      {id:1,name:"Paper Cups 100ml (100 pcs pack)",price:450,category:"Paper Products",img:"",desc:"Disposable paper cups, 100ml, ideal for tea/coffee service.",pack:"Pack of 100",stock:true},
+      {id:2,name:"Paper Cups 200ml (100 pcs pack)",price:550,category:"Paper Products",img:"",desc:"200ml ripple paper cups with insulation for hot beverages.",pack:"Pack of 100",stock:true},
+      {id:3,name:"Paper Plates 7-inch Round (50 pcs)",price:380,category:"Paper Products",img:"",desc:"Round disposable paper plates with food-safe coating.",pack:"Pack of 50",stock:true},
+      {id:4,name:"Paper Plates 10-inch (25 pcs)",price:420,category:"Paper Products",img:"",desc:"Large 10-inch paper plates, microwave safe.",pack:"Pack of 25",stock:true},
+      {id:5,name:"Paper Straws (200 pcs)",price:299,category:"Paper Products",img:"",desc:"Eco-friendly paper straws, assorted colors.",pack:"Pack of 200",stock:true},
+      {id:6,name:"Brown Paper Bags (100 pcs)",price:350,category:"Paper Products",img:"",desc:"Kraft paper carry bags with handle.",pack:"Pack of 100",stock:true},
+      {id:7,name:"Plastic Glasses 200ml (100 pcs)",price:320,category:"Plastic Ware",img:"",desc:"Crystal clear BPA-free disposable glasses.",pack:"Pack of 100",stock:true},
+      {id:8,name:"Plastic Glasses 300ml (100 pcs)",price:380,category:"Plastic Ware",img:"",desc:"Heavy-duty clear plastic glasses for juices.",pack:"Pack of 100",stock:true},
+      {id:9,name:"Plastic Containers 500ml with Lid (50 pcs)",price:650,category:"Plastic Ware",img:"",desc:"Airtight microwaveable food containers.",pack:"Pack of 50",stock:true},
+      {id:10,name:"Plastic Containers 1000ml with Lid (25 pcs)",price:850,category:"Plastic Ware",img:"",desc:"Large 1-litre stackable containers.",pack:"Pack of 25",stock:true},
+      {id:11,name:"Plastic Spoons (100 pcs)",price:180,category:"Plastic Ware",img:"",desc:"Durable disposable food-grade spoons.",pack:"Pack of 100",stock:true},
+      {id:12,name:"Plastic Forks (100 pcs)",price:180,category:"Plastic Ware",img:"",desc:"Heavy-duty disposable plastic forks.",pack:"Pack of 100",stock:false},
+      {id:13,name:"Phenyl Concentrate (5 Litres)",price:480,category:"Cleaning Supplies",img:"",desc:"Industrial-grade disinfectant for floors and surfaces.",pack:"5 Litres",stock:true},
+      {id:14,name:"Dishwash Liquid (5 Litres)",price:420,category:"Cleaning Supplies",img:"",desc:"Commercial dishwash liquid for tough grease.",pack:"5 Litres",stock:true},
+      {id:15,name:"Handwash Liquid (5 Litres)",price:390,category:"Cleaning Supplies",img:"",desc:"Antibacterial handwash refill pack.",pack:"5 Litres",stock:true},
+      {id:16,name:"Floor Cleaner (5 Litres)",price:350,category:"Cleaning Supplies",img:"",desc:"Multi-surface anti-bacterial cleaner.",pack:"5 Litres",stock:true},
+      {id:17,name:"Hand Sanitizer (1 Litre)",price:280,category:"Cleaning Supplies",img:"",desc:"70% alcohol sanitizer with pump bottle.",pack:"1 Litre",stock:true},
+      {id:18,name:"Toilet Cleaner (1 Litre)",price:220,category:"Cleaning Supplies",img:"",desc:"Thick gel cleaner for stain removal.",pack:"1 Litre",stock:false},
+      {id:19,name:"Wooden Spoons (50 pcs)",price:250,category:"Kitchen Essentials",img:"",desc:"Birchwood disposable spoons.",pack:"Pack of 50",stock:true},
+      {id:20,name:"Wooden Forks (50 pcs)",price:250,category:"Kitchen Essentials",img:"",desc:"Natural birchwood disposable forks.",pack:"Pack of 50",stock:true},
+      {id:21,name:"Wooden Coffee Stirrers (200 pcs)",price:180,category:"Kitchen Essentials",img:"",desc:"Wooden stirrers for coffee/tea service.",pack:"Pack of 200",stock:true},
+      {id:22,name:"Bamboo Skewers (100 pcs)",price:150,category:"Kitchen Essentials",img:"",desc:"20cm bamboo skewers for grilling.",pack:"Pack of 100",stock:true},
+      {id:23,name:"Silver Aluminium Foil Roll (9 inch x 100m)",price:680,category:"Packaging & Foils",img:"",desc:"Heavy-duty food-safe heat-resistant foil.",pack:"1 Roll",stock:true},
+      {id:24,name:"Cling Wrap Film Roll (12 inch x 100m)",price:450,category:"Packaging & Foils",img:"",desc:"Airtight PVC cling wrap for freshness.",pack:"1 Roll",stock:true},
+      {id:25,name:"Butter Paper / Baking Parchment Roll",price:320,category:"Packaging & Foils",img:"",desc:"Non-stick grease-resistant baking paper.",pack:"1 Roll",stock:true},
+      {id:26,name:"Zip Lock Bags (100 pcs)",price:280,category:"Packaging & Foils",img:"",desc:"Resealable BPA-free zip lock bags.",pack:"Pack of 100",stock:true},
+      {id:27,name:"Facial Tissue Box (200 pulls)",price:120,category:"Tissues & Wipes",img:"",desc:"Soft 2-ply facial tissue box.",pack:"200 pulls",stock:true},
+      {id:28,name:"Kitchen Tissue Roll 2-ply (6 pack)",price:280,category:"Tissues & Wipes",img:"",desc:"Extra absorbent kitchen tissue rolls.",pack:"Pack of 6",stock:true},
+      {id:29,name:"Table Napkins (100 pcs)",price:160,category:"Tissues & Wipes",img:"",desc:"2-ply disposable table napkins.",pack:"Pack of 100",stock:true},
+      {id:30,name:"Wet Wipes / Moist Towelettes (100 pcs)",price:220,category:"Tissues & Wipes",img:"",desc:"Pre-moistened antibacterial wet wipes.",pack:"Pack of 100",stock:true}
     ];
-    const CATEGORY_IMAGES = {
+        const CATEGORY_IMAGES = {
       "Paper Products": [
-        "https://5.imimg.com/data5/ANDROID/Default/2024/7/436778190/HJ/WQ/VK/6866384/product-jpeg-500x500.jpg",
-        "https://5.imimg.com/data5/SELLER/Default/2022/5/LB/SV/LS/26328942/disposable-paper-cup-500x500.jpg",
-        "https://5.imimg.com/data5/ANDROID/Default/2024/6/429046828/JL/YE/ID/6866384/product-jpeg-500x500.jpg",
+        "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1524156868115-2b2b6f0d2f2f?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1571160294296-6dc4f88d2abf?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1510683663231-1f42f84fab28?auto=format&fit=crop&w=900&q=80"
       ],
       "Plastic Ware": [
-        "https://5.imimg.com/data5/DP/WF/HA/SELLER-6866384/250ml-disposable-food-container-500x500.jpg",
-        "https://5.imimg.com/data5/SELLER/Default/2024/2/391554770/QS/LP/CI/6866384/food-storage-containers-500x500.jpg",
-        "https://3.imimg.com/data3/PE/WY/MY-6866384/square-container-125-ml-500x500.jpg",
+        "https://images.unsplash.com/photo-1584269600519-112d071b95f1?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1609501676725-7186f017a4b7?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1584269600519-112d071b95f1?auto=format&fit=crop&w=900&q=80"
       ],
       "Cleaning Supplies": [
@@ -293,14 +293,14 @@
         "https://images.unsplash.com/photo-1470549813517-2fa741d25c92?auto=format&fit=crop&w=900&q=80"
       ],
       "Packaging & Foils": [
-        "https://5.imimg.com/data5/ANDROID/Default/2024/7/436747186/OG/GL/DS/6866384/product-jpeg-500x500.jpg",
-        "https://5.imimg.com/data5/ANDROID/Default/2024/7/436747500/TI/XM/YM/6866384/product-jpeg-500x500.jpg",
+        "https://images.unsplash.com/photo-1604187351574-c75ca79f5807?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1598454444875-2f3e1ea4f6a1?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1622037022824-0c71d7ad7caa?auto=format&fit=crop&w=900&q=80"
       ],
       "Tissues & Wipes": [
         "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=900&q=80",
-        "https://5.imimg.com/data5/SELLER/Default/2023/10/353726502/CU/VM/FT/6866384/food-container-500x500.jpg",
+        "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1631635589499-afd87d52bf64?auto=format&fit=crop&w=900&q=80"
       ]
@@ -308,6 +308,7 @@
     PRODUCTS.forEach((p,i)=>{
       const pool = CATEGORY_IMAGES[p.category] || [];
       if(pool.length) p.img = pool[i % pool.length];
+      p.fallback = `https://picsum.photos/seed/ae-product-${p.id}/900/700`;
     });
     const categories = ["Paper Products","Plastic Ware","Cleaning Supplies","Kitchen Essentials","Packaging & Foils","Tissues & Wipes"];
     const catClass = {"Paper Products":"cat-paper","Plastic Ware":"cat-plastic","Cleaning Supplies":"cat-cleaning","Kitchen Essentials":"cat-kitchen","Packaging & Foils":"cat-pack","Tissues & Wipes":"cat-tissue"};
@@ -353,7 +354,7 @@
     syncControls(stockOnly,stockOnlyMobile,"checked"); syncControls(stockOnlyMobile,stockOnly,"checked");
 
     function activeCats(){return [...document.querySelectorAll(".d-:checked")].map(el=>el.value);}
-    function inr(v){return "?"+v.toLocaleString("en-IN");}
+    function inr(v){return "\u20B9"+v.toLocaleString("en-IN");}
 
     function getFiltered(){
       const search = searchInput.value.trim().toLowerCase();
@@ -371,7 +372,7 @@
           <div class="thumb">
             <span class="cat-badge ${catClass[p.category]}">${p.category}</span>
             <span class="stock-badge ${p.stock?"in-stock":"out-stock"}">${p.stock?"In Stock":"Out of Stock"}</span>
-            <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src='${PLACEHOLDER}';">
+            <img src="${p.img}" alt="${p.name}" data-fallback="${p.fallback}" onerror="if(this.dataset.fallback){const n=this.dataset.fallback;this.dataset.fallback='';this.src=n;}else{this.onerror=null;this.src='${PLACEHOLDER}';}">
           </div>
           <div class="body">
             <div class="sku">SKU: AE-${String(p.id).padStart(4,"0")}</div>
@@ -430,6 +431,20 @@
       ];
     }
 
+    function attachFallback(imgEl, fallbackUrl){
+      imgEl.dataset.fallback = fallbackUrl || "";
+      imgEl.onerror = function(){
+        if(this.dataset.fallback){
+          const next = this.dataset.fallback;
+          this.dataset.fallback = "";
+          this.src = next;
+          return;
+        }
+        this.onerror = null;
+        this.src = PLACEHOLDER;
+      };
+    }
+
     function openProductModal(id){
       const p = PRODUCTS.find(x=>x.id===id);
       if(!p) return;
@@ -454,13 +469,14 @@
       document.getElementById("pmFeatures").innerHTML = features.map(f=>`<li>${f}</li>`).join("");
       pmMainImg.src = shots[0].url;
       pmMainImg.alt = `${p.name} - ${shots[0].label}`;
-      pmMainImg.onerror = ()=>{pmMainImg.src = PLACEHOLDER;};
-      pmThumbRail.innerHTML = shots.map((s,i)=>`<button class="thumb-btn ${i===0?"active":""}" type="button" data-url="${s.url}" data-label="${s.label}"><img src="${s.url}" alt="${p.name} ${s.label}" onerror="this.onerror=null;this.src='${PLACEHOLDER}';"></button>`).join("");
+      attachFallback(pmMainImg, p.fallback);
+      pmThumbRail.innerHTML = shots.map((s,i)=>`<button class="thumb-btn ${i===0?"active":""}" type="button" data-url="${s.url}" data-label="${s.label}"><img src="${s.url}" alt="${p.name} ${s.label}" data-fallback="${p.fallback}" onerror="if(this.dataset.fallback){const n=this.dataset.fallback;this.dataset.fallback='';this.src=n;}else{this.onerror=null;this.src='${PLACEHOLDER}';}"></button>`).join("");
       pmThumbRail.querySelectorAll(".thumb-btn").forEach(btn=>btn.addEventListener("click",()=>{
         pmThumbRail.querySelectorAll(".thumb-btn").forEach(b=>b.classList.remove("active"));
         btn.classList.add("active");
         pmMainImg.src = btn.dataset.url;
         pmMainImg.alt = `${p.name} - ${btn.dataset.label}`;
+        attachFallback(pmMainImg, p.fallback);
       }));
       const pmAddBtn = document.getElementById("pmAddBtn");
       pmAddBtn.disabled = !p.stock;
@@ -480,7 +496,7 @@
       const ids = Object.keys(CART).map(Number); const rows = ids.map(id=>({p:PRODUCTS.find(x=>x.id===id),qty:CART[id]}));
       const totalQty = rows.reduce((s,r)=>s+r.qty,0), total = rows.reduce((s,r)=>s+r.p.price*r.qty,0);
       cartCount.textContent = totalQty; cartTotal.textContent = inr(total);
-      cartLines.innerHTML = rows.length?rows.map(r=>`<div class="line-item"><img src="${r.p.img}" alt="${r.p.name}" onerror="this.onerror=null;this.src='${PLACEHOLDER}';"><div class="flex-grow-1"><div class="small fw-semibold">${r.p.name}</div><div class="small text-secondary">x${r.qty} | ${inr(r.p.price*r.qty)}</div></div><button class="btn btn-sm btn-link text-danger remove-line" data-id="${r.p.id}"><i class="fa-solid fa-trash"></i></button></div>`).join(""):'<p class="text-secondary">Your cart is empty.</p>';
+      cartLines.innerHTML = rows.length?rows.map(r=>`<div class="line-item"><img src="${r.p.img}" alt="${r.p.name}" data-fallback="${r.p.fallback}" onerror="if(this.dataset.fallback){const n=this.dataset.fallback;this.dataset.fallback='';this.src=n;}else{this.onerror=null;this.src='${PLACEHOLDER}';}"><div class="flex-grow-1"><div class="small fw-semibold">${r.p.name}</div><div class="small text-secondary">x${r.qty} | ${inr(r.p.price*r.qty)}</div></div><button class="btn btn-sm btn-link text-danger remove-line" data-id="${r.p.id}"><i class="fa-solid fa-trash"></i></button></div>`).join(""):'<p class="text-secondary">Your cart is empty.</p>';
       document.querySelectorAll(".remove-line").forEach(b=>b.addEventListener("click",()=>{delete CART[Number(b.dataset.id)];renderCart();}));
     }
 
@@ -521,9 +537,9 @@ Business: ${document.getElementById("business").value.trim()}
 Address: ${document.getElementById("address").value.trim()}
 ------------------------------
 ORDER ITEMS:
-${rows.map(r=>`- ${r.p.name} x${r.qty} packs = ?${(r.p.price*r.qty).toLocaleString("en-IN")}`).join("\n")}
+${rows.map(r=>`- ${r.p.name} x${r.qty} packs = \u20B9${(r.p.price*r.qty).toLocaleString("en-IN")}`).join("\n")}
 ------------------------------
-TOTAL: ?${total.toLocaleString("en-IN")}
+TOTAL: \u20B9${total.toLocaleString("en-IN")}
 ------------------------------
 Notes: ${document.getElementById("notes").value.trim()||"N/A"}
 Sent via AarushEnterprises.com`;
@@ -537,6 +553,7 @@ Sent via AarushEnterprises.com`;
   </script>
 </body>
 </html>
+
 
 
 
