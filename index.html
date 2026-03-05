@@ -10,54 +10,62 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
-    :root{--primary:#000000;--accent:#000000;--accent-light:#ffffff;--white:#fff;--gray-light:#f5f5f5;--success:#000000;--text:#111111;}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"DM Sans",sans-serif;color:var(--text);background:#fff}
+    :root{
+      --primary:#1565c0;--accent:#ff7a18;--accent-light:#ffe2cc;--white:#fff;--gray-light:#f4f8ff;
+      --success:#1f9d55;--text:#162033;--ink:#0d1b2a;--violet:#6d28d9;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"DM Sans",sans-serif;color:var(--text);background:linear-gradient(180deg,#f7fbff,#eef5ff)}
     h1,h2,h3,h4,h5,h6{font-family:"Playfair Display",serif}
     .section-content{padding:90px 0}
     .navbar{transition:all .35s ease}
-    .navbar.is-solid{background:rgba(0,0,0,.96)!important;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-    .brand-mark{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;color:#000;font-weight:800}
+    .navbar.is-solid{background:linear-gradient(90deg,#0d47a1,#1565c0,#283593)!important;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(14,42,89,.35)}
+    .brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffd166);display:grid;place-items:center;color:#1d1d1d;font-weight:800}
     .brand-text{font-weight:800;letter-spacing:.2px}
-    .btn-wa{background:#000;border-color:#000;color:#fff;font-weight:700}
-    .btn-wa:hover{background:#1f1f1f;border-color:#1f1f1f;color:#fff}
-    .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-bottom:58px;background:
-      radial-gradient(circle at 80% 25%,rgba(255,255,255,.08),transparent 42%),
-      linear-gradient(135deg,#000,#1a1a1a);}
-    .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#ffffff 1px, transparent 1px);background-size:3px 3px}
-    .hero .container{position:relative;z-index:2}
+    .btn-wa{background:linear-gradient(135deg,#25d366,#128c7e);border:0;color:#fff;font-weight:700}
+    .btn-wa:hover{background:linear-gradient(135deg,#1ebe5c,#0f7d70);color:#fff}
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-bottom:58px;background:#0b0b0b;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(0,0,0,.82) 22%,rgba(0,0,0,.52) 56%,rgba(0,0,0,.78) 100%)}
+    .hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.12;background-image:radial-gradient(#ffffff 1px, transparent 1px);background-size:3px 3px}
+    .hero .container{position:relative;z-index:3}
+    .hero-bg-slider{position:absolute;inset:0;z-index:0}
+    .hero-slide{
+      position:absolute;inset:0;opacity:0;transform:scale(1.05);
+      background-size:cover;background-position:center center;background-repeat:no-repeat;
+      transition:opacity 1.1s ease,transform 5.2s ease
+    }
+    .hero-slide.active{opacity:1;transform:scale(1)}
     .hero h1{font-size:clamp(2rem,4.2vw,4rem);line-height:1.05}
     .hero h2{font-size:clamp(1.25rem,2.6vw,2rem)}
     .hero p{color:#e6e6e6}
     .hero-copy .btn{border-radius:12px;padding:.8rem 1.2rem}
-    .hero-showcase{position:relative;height:520px;perspective:1200px}
-    .hero-card{position:absolute;width:168px;height:180px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 16px 45px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
-    .hero-card img{width:100%;height:110px;object-fit:contain}
-    .hero-card span{font-size:.82rem;font-weight:700;color:#111;text-align:center}
-    .marquee-wrap{background:#000;overflow:hidden;padding:14px 0;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+    .marquee-wrap{background:linear-gradient(90deg,#004d40,#1565c0,#6d28d9);overflow:hidden;padding:14px 0;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
     .hero-marquee{position:absolute;left:0;right:0;bottom:0;z-index:3}
-    .marquee-track{display:inline-block;white-space:nowrap;color:#fff;font-weight:700;animation:marquee 28s linear infinite}
-    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    .stats-card,.category-card,.sell-card,.why-card,.testimonial-card{background:#fff;border-radius:18px;box-shadow:0 14px 32px rgba(0,0,0,.12)}
+    .marquee-track{
+      display:inline-flex;white-space:nowrap;color:#fff;font-weight:700;min-width:200%;
+      animation:marquee 24s linear infinite;will-change:transform
+    }
+    .marquee-track span{padding-right:2rem}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .stats-card,.category-card,.sell-card,.why-card,.testimonial-card{background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(22,71,145,.14)}
     .stats-card{padding:22px;text-align:center}
-    .stats-num{font-size:2rem;color:#000;font-weight:800}
-    .category-card{overflow:hidden;border:1px solid #dcdcdc;cursor:pointer;height:100%}
+    .stats-num{font-size:2rem;color:var(--primary);font-weight:800}
+    .category-card{overflow:hidden;border:1px solid #d9e6ff;cursor:pointer;height:100%}
     .category-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
     .category-card .body{padding:14px}
     .sell-card{padding:14px;height:100%}
-    .sell-card img{width:100%;height:170px;object-fit:contain;background:#f8f9fa;border-radius:12px;padding:10px}
+    .sell-card img{width:100%;height:170px;object-fit:contain;background:#f2f8ff;border-radius:12px;padding:10px}
     .sell-scroll{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
     .why-card{padding:24px;height:100%}
-    .why-icon{font-size:2rem;color:#000}
-    .cta-band{background:linear-gradient(130deg,#000,#1a1a1a);color:#fff;border-radius:22px;padding:52px 24px;text-align:center}
-    footer{background:#000;color:#fff}
+    .why-icon{font-size:2rem;color:var(--violet)}
+    .cta-band{background:linear-gradient(130deg,#1565c0,#6d28d9,#ff7a18);color:#fff;border-radius:22px;padding:52px 24px;text-align:center;box-shadow:0 18px 45px rgba(21,101,192,.35)}
+    footer{background:linear-gradient(140deg,#0d1b2a,#1d3557,#2a2a72);color:#fff}
     footer a{color:#fff;text-decoration:none}
     footer a:hover{color:#cfcfcf}
-    .text-warning,.text-warning-emphasis{color:#000 !important}
+    .text-warning,.text-warning-emphasis{color:#ffb703 !important}
     @media (max-width:991.98px){
       .hero{padding-top:90px;padding-bottom:103px}
-      .hero-showcase{height:460px}
-      .hero-card{width:140px;height:152px}
-      .hero-card img{height:88px}
+      .hero-copy{text-align:center}
+      #heroBtns{justify-content:center}
       .sell-scroll{display:flex;overflow-x:auto;padding-bottom:6px}
       .sell-scroll .col{min-width:280px}
     }
@@ -85,9 +93,10 @@
   </nav>
 
   <header class="hero">
+    <div id="heroBgSlider" class="hero-bg-slider" aria-hidden="true"></div>
     <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-6 hero-copy text-white">
+      <div class="row align-items-center">
+        <div class="col-lg-8 hero-copy text-white">
           <h1 id="heroH1" class="mb-2">Premium Hospitality Supplies</h1>
           <h2 id="heroH2" class="mb-3 text-white">For Hotels, Restaurants &amp; Cafes</h2>
           <p id="heroP" class="mb-4">Bulk wholesale packaging, cleaning &amp; kitchen supplies trusted by 1000+ businesses across India.</p>
@@ -96,34 +105,12 @@
             <a class="btn btn-wa" href="https://wa.me/919921260647" target="_blank">WhatsApp Us Now</a>
           </div>
         </div>
-        <div class="col-lg-6">
-          <div id="heroShowcase" class="hero-showcase">
-            <div class="hero-card" data-depth="18" style="left:4%;top:12%">
-              <img src="https://loremflickr.com/800/600/paper,cup?lock=1001" alt="Paper Cup" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Paper Cup</span>
-            </div>
-            <div class="hero-card" data-depth="-14" style="left:39%;top:3%">
-              <img src="https://loremflickr.com/800/600/plastic,cup?lock=1007" alt="Plastic Glass" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Plastic Glass</span>
-            </div>
-            <div class="hero-card" data-depth="12" style="left:72%;top:16%">
-              <img src="https://loremflickr.com/800/600/tissue,box?lock=1027" alt="Tissue Box" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Tissue Box</span>
-            </div>
-            <div class="hero-card" data-depth="-18" style="left:10%;top:53%">
-              <img src="https://loremflickr.com/800/600/food,plastic,container?lock=1009" alt="Food Container" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Container</span>
-            </div>
-            <div class="hero-card" data-depth="10" style="left:42%;top:60%">
-              <img src="https://loremflickr.com/800/600/aluminium,foil,roll?lock=1023" alt="Silver Foil Roll" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Silver Foil</span>
-            </div>
-            <div class="hero-card" data-depth="-9" style="left:73%;top:57%">
-              <img src="https://loremflickr.com/800/600/dishwashing,liquid?lock=1014" alt="Dishwash Liquid" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22180%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23F4F6F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23000000%22 font-size=%2214%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImage not available%3C/text%3E%3C/svg%3E';"><span>Dishwash</span>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
     <section class="marquee-wrap hero-marquee">
       <div class="marquee-track">
-        Paper Cups | Plastic Glasses | Tissues | Food Containers | Silver Foil | Dishwash | Handwash | Phenyl | Wooden Spoons | Paper Dishes | Cling Wrap | Napkins |
-        Paper Cups | Plastic Glasses | Tissues | Food Containers | Silver Foil | Dishwash | Handwash | Phenyl | Wooden Spoons | Paper Dishes | Cling Wrap | Napkins |
+        <span>Paper Cups | Plastic Glasses | Tissues | Food Containers | Silver Foil | Dishwash | Handwash | Phenyl | Wooden Spoons | Paper Dishes | Cling Wrap | Napkins</span>
+        <span>Paper Cups | Plastic Glasses | Tissues | Food Containers | Silver Foil | Dishwash | Handwash | Phenyl | Wooden Spoons | Paper Dishes | Cling Wrap | Napkins</span>
       </div>
     </section>
   </header>
@@ -253,22 +240,34 @@
       .from("#heroP",{y:24,opacity:0,duration:.65},"-=.4")
       .from("#heroBtns .btn",{scale:.8,opacity:0,stagger:.12,duration:.5},"-=.35");
 
-    const cards = gsap.utils.toArray(".hero-card");
-    gsap.from(cards,{opacity:0,scale:.5,x:(i)=>[-220,-100,130,-140,200,110][i],y:(i)=>[-140,-120,-60,90,110,130][i],stagger:.15,duration:1.1,ease:"back.out(1.4)"});
-    [1.8,2.2,1.5,2.5,2.0,1.7].forEach((d,i)=>gsap.to(cards[i],{y:"+=15",repeat:-1,yoyo:true,duration:d,ease:"sine.inOut"}));
-    cards.forEach((c)=>gsap.to(c,{rotation:"+=3",repeat:-1,yoyo:true,duration:3,ease:"sine.inOut"}));
+    const heroSlider = document.getElementById("heroBgSlider");
+    const heroImages = [
+      "https://5.imimg.com/data5/ANDROID/Default/2024/7/436778190/HJ/WQ/VK/6866384/product-jpeg-500x500.jpg",
+      "https://5.imimg.com/data5/DP/WF/HA/SELLER-6866384/250ml-disposable-food-container-500x500.jpg",
+      "https://5.imimg.com/data5/SELLER/Default/2024/2/391554770/QS/LP/CI/6866384/food-storage-containers-500x500.jpg",
+      "https://5.imimg.com/data5/ANDROID/Default/2024/7/436827487/WE/UB/VO/6866384/product-jpeg-500x500.jpg",
+      "https://3.imimg.com/data3/PE/WY/MY-6866384/square-container-125-ml-500x500.jpg",
+      "https://5.imimg.com/data5/ANDROID/Default/2024/7/436747186/OG/GL/DS/6866384/product-jpeg-500x500.jpg",
+      "https://5.imimg.com/data5/ANDROID/Default/2024/7/436747500/TI/XM/YM/6866384/product-jpeg-500x500.jpg",
+      "https://5.imimg.com/data5/SELLER/Default/2023/10/353726502/CU/VM/FT/6866384/food-container-500x500.jpg"
+    ];
 
-    const showcase = document.getElementById("heroShowcase");
-    showcase.addEventListener("mousemove",(e)=>{
-      const r = showcase.getBoundingClientRect();
-      const x = (e.clientX-r.left)/r.width-.5;
-      const y = (e.clientY-r.top)/r.height-.5;
-      cards.forEach(card=>{
-        const depth = Number(card.dataset.depth||10);
-        gsap.to(card,{x:x*depth,y:y*depth,duration:.45,overwrite:"auto"});
+    if (heroSlider) {
+      heroImages.forEach((url, i) => {
+        const slide = document.createElement("div");
+        slide.className = `hero-slide${i === 0 ? " active" : ""}`;
+        slide.style.backgroundImage = `url('${url}')`;
+        heroSlider.appendChild(slide);
       });
-    });
-    showcase.addEventListener("mouseleave",()=>cards.forEach(card=>gsap.to(card,{x:0,y:0,duration:.6})));
+
+      const slides = heroSlider.querySelectorAll(".hero-slide");
+      let currentSlide = 0;
+      setInterval(() => {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add("active");
+      }, 4200);
+    }
 
     gsap.utils.toArray(".stats-num").forEach((el)=>{
       const target=Number(el.dataset.count||0),obj={v:0};
@@ -277,8 +276,8 @@
 
     gsap.from(".category-anim",{y:40,opacity:0,stagger:.12,duration:.8,scrollTrigger:{trigger:".category-anim",start:"top 85%"}});
     document.querySelectorAll(".category-card").forEach((card)=>{
-      card.addEventListener("mouseenter",()=>gsap.to(card,{y:-8,scale:1.02,boxShadow:"0 20px 38px rgba(0,0,0,.2)",borderColor:"#000000",duration:.25}));
-      card.addEventListener("mouseleave",()=>gsap.to(card,{y:0,scale:1,boxShadow:"0 14px 32px rgba(0,0,0,.12)",borderColor:"#dcdcdc",duration:.25}));
+      card.addEventListener("mouseenter",()=>gsap.to(card,{y:-8,scale:1.02,boxShadow:"0 20px 38px rgba(22,101,192,.28)",borderColor:"#6d28d9",duration:.25}));
+      card.addEventListener("mouseleave",()=>gsap.to(card,{y:0,scale:1,boxShadow:"0 12px 30px rgba(22,71,145,.14)",borderColor:"#d9e6ff",duration:.25}));
     });
 
     gsap.utils.toArray(".section-content-item").forEach((el)=>gsap.from(el,{y:60,opacity:0,duration:.85,scrollTrigger:{trigger:el,start:"top 80%"}}));
