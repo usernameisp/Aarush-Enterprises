@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -14,12 +14,12 @@
       --primary:#1565c0;--accent:#ff7a18;--accent-light:#ffe2cc;--white:#fff;--gray-light:#f4f8ff;
       --success:#1f9d55;--text:#162033;--ink:#0d1b2a;--violet:#6d28d9;--line:#d9e6ff;
     }
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"DM Sans",sans-serif;color:var(--text);background:linear-gradient(180deg,#f7fbff,#eef5ff)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"DM Sans",sans-serif;color:var(--text);background:#f7fbff}
     h1,h2,h3,h4,h5,h6{font-family:"Playfair Display",serif}
-    .navbar{transition:all .35s ease}.navbar.is-solid{background:linear-gradient(90deg,#0d47a1,#1565c0,#283593)!important;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(14,42,89,.35)}
-    .brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffd166);display:grid;place-items:center;color:#1d1d1d;font-weight:800}
-    .btn-wa{background:linear-gradient(135deg,#25d366,#128c7e);border:0;color:#fff;font-weight:700}.btn-wa:hover{background:linear-gradient(135deg,#1ebe5c,#0f7d70);color:#fff}
-    .hero{padding:140px 0 60px;background:linear-gradient(120deg,#1565c0,#6d28d9,#ff7a18);color:#fff}
+    .navbar{transition:all .35s ease}.navbar.is-solid{background:#0f172a!important;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(14,42,89,.35)}
+    .brand-mark{width:36px;height:36px;border-radius:10px;background:#ff7a18;display:grid;place-items:center;color:#fff;font-weight:800}
+    .btn-wa{background:#128c7e;border:0;color:#fff;font-weight:700}.btn-wa:hover{background:#0f766e;color:#fff}
+    .hero{padding:140px 0 60px;background:#1565c0;color:#fff}
     .sticky-tools{position:sticky;top:74px;z-index:1010;background:#f5f9ff;box-shadow:0 8px 22px rgba(21,101,192,.16)}
     .filterbar{background:#fff;border:1px solid #d9e6ff;border-radius:16px;padding:14px;box-shadow:0 8px 20px rgba(21,101,192,.12)}
     .filter-top{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:10px;align-items:center}
@@ -27,7 +27,7 @@
     .chip-wrap{display:flex;flex-wrap:wrap;gap:8px}
     .chip-input{position:absolute;opacity:0;pointer-events:none}
     .chip-label{display:inline-flex;align-items:center;gap:6px;border:1px solid #d8e4ff;background:#fff;border-radius:999px;padding:.42rem .72rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s ease}
-    .chip-input:checked+.chip-label{background:linear-gradient(135deg,#1565c0,#6d28d9);color:#fff;border-color:#1565c0}
+    .chip-input:checked+.chip-label{background:#1565c0;color:#fff;border-color:#1565c0}
     .chip-label .count{opacity:.75;font-weight:600}
     .product-card{background:#fff;border-radius:16px;box-shadow:0 12px 28px rgba(21,101,192,.14);border:1px solid #d9e6ff;overflow:hidden;height:100%;position:relative}
     .product-card{cursor:pointer}
@@ -51,8 +51,8 @@
     .price{font-size:1.35rem;font-weight:800;color:var(--accent)}
     .qty{display:flex;align-items:center;border:1px solid #d7dfec;border-radius:12px;overflow:hidden}
     .qty button{width:34px;height:34px;border:0;background:#f1f5ff}.qty input{width:42px;height:34px;border:0;text-align:center;font-weight:700}
-    .btn-add{background:linear-gradient(135deg,#1565c0,#6d28d9);color:#fff;border:0;font-weight:700}.btn-add:hover{background:linear-gradient(135deg,#0d47a1,#5b21b6);color:#fff}
-    .fab-cart{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,#1565c0,#6d28d9);color:#fff;z-index:1080;box-shadow:0 15px 25px rgba(21,101,192,.35)}
+    .btn-add{background:#1565c0;color:#fff;border:0;font-weight:700}.btn-add:hover{background:#0d47a1;color:#fff}
+    .fab-cart{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;background:#1565c0;color:#fff;z-index:1080;box-shadow:0 15px 25px rgba(21,101,192,.35)}
     .fab-cart .count{position:absolute;top:-2px;right:-2px;background:#ff7a18;color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:.75rem;display:grid;place-items:center}
     .line-item{display:flex;gap:10px;border:1px solid #e8edf5;border-radius:12px;padding:8px;margin-bottom:8px}
     .line-item img{width:40px;height:40px;object-fit:contain;background:#f2f8ff;border-radius:8px}
@@ -82,6 +82,8 @@
       .filter-bottom{display:none}
       .section-content{padding-top:18px}
       .product-modal-img{height:280px}
+      .navbar-collapse{background:#000;border-radius:12px;padding:.75rem;margin-top:.55rem}
+      .navbar .nav-link{color:#fff!important}
     }
   </style>
 </head>
@@ -117,7 +119,7 @@
           <div class="search-wrap"><input id="searchInput" class="form-control" placeholder="Search products by name, pack size, or use case"></div>
           <div><select id="sortSelect" class="form-select"><option value="default">Sort: Default</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="newest">Newest</option></select></div>
           <div>
-            <label class="form-label fw-semibold mb-1">Max Price <span id="priceLabel">₹1000</span></label>
+            <label class="form-label fw-semibold mb-1">Max Price <span id="priceLabel">?1000</span></label>
             <input id="priceRange" type="range" class="form-range m-0" min="0" max="1000" step="10" value="1000">
           </div>
           <div class="form-check form-switch m-0"><input id="stockOnly" class="form-check-input" type="checkbox"><label class="form-check-label">In Stock</label></div>
@@ -146,7 +148,7 @@
     <div class="offcanvas-body">
       <div id="categoryFiltersMobile" class="chip-wrap mb-3"></div>
       <hr>
-      <label class="form-label fw-semibold">Price Range: <span id="priceLabelMobile">₹1000</span></label>
+      <label class="form-label fw-semibold">Price Range: <span id="priceLabelMobile">?1000</span></label>
       <input id="priceRangeMobile" type="range" class="form-range" min="0" max="1000" step="10" value="1000">
       <div class="form-check form-switch mt-2"><input id="stockOnlyMobile" class="form-check-input" type="checkbox"><label class="form-check-label">In Stock</label></div>
       <button id="clearFiltersMobile" class="btn btn-sm btn-outline-secondary mt-3">Clear All Filters</button>
@@ -191,10 +193,10 @@
   <button id="cartFab" class="fab-cart" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas"><i class="fa-solid fa-cart-shopping"></i><span id="cartCount" class="count">0</span></button>
 
   <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
-    <div class="offcanvas-header text-white" style="background:linear-gradient(90deg,#1565c0,#6d28d9)"><h5 class="offcanvas-title">Order Cart</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-header text-white" style="background:#1565c0"><h5 class="offcanvas-title">Order Cart</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
     <div class="offcanvas-body">
       <div id="cartLines"></div>
-      <div class="d-flex justify-content-between mb-3"><strong>Total</strong><strong id="cartTotal">₹0</strong></div>
+      <div class="d-flex justify-content-between mb-3"><strong>Total</strong><strong id="cartTotal">?0</strong></div>
       <form id="orderForm" novalidate>
         <div class="mb-2"><label class="form-label">Full Name *</label><input id="fullName" class="form-control" required><div class="invalid-feedback">Please enter full name.</div></div>
         <div class="mb-2"><label class="form-label">Phone Number *</label><input id="phone" class="form-control" required><div class="invalid-feedback">Please enter phone number.</div></div>
@@ -207,20 +209,20 @@
   </div>
 
   <div class="toast-wrap">
-    <div id="successToast" class="toast align-items-center border-0 text-white" role="alert" style="background:linear-gradient(90deg,#1565c0,#6d28d9)">
+    <div id="successToast" class="toast align-items-center border-0 text-white" role="alert" style="background:#1565c0">
       <div class="d-flex"><div class="toast-body">Order sent! We'll confirm shortly on WhatsApp.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
     </div>
   </div>
 
-  <footer class="pt-5 pb-2" style="background:linear-gradient(140deg,#0d1b2a,#1d3557,#2a2a72);color:#ffffff">
+  <footer class="pt-5 pb-2" style="background:#0f172a;color:#ffffff">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-3"><h5>Aarush Enterprises</h5><p class="mb-0">Your Trusted Hospitality Supply Partner</p></div>
         <div class="col-lg-2 col-6"><h6>Quick Links</h6><a class="d-block text-decoration-none text-light-emphasis mb-1" href="index.html">Home</a><a class="d-block text-decoration-none text-light-emphasis mb-1" href="about.html">About</a><a class="d-block text-decoration-none text-light-emphasis mb-1" href="services.html">Services</a><a class="d-block text-decoration-none text-light-emphasis" href="contact.html">Contact</a></div>
         <div class="col-lg-3 col-6"><h6>Top Products</h6><div>Paper Cups</div><div>Plastic Glasses</div><div>Food Containers</div><div>Dishwash</div><div>Silver Foil</div><div>Napkins</div></div>
-        <div class="col-lg-4"><h6>Contact</h6><div>123 Market Road, Mumbai, India</div><div>+91 99212 60647</div><div>sales@aarushenterprises.in</div><a href="https://wa.me/919921260647" class="text-decoration-none text-light">WhatsApp Chat</a></div>
+        <div class="col-lg-4"><h6>Contact</h6><div>Ganesh Nagar, Thergaon, Dange Chowk, Chinchwad 411033, Pune, Maharashtra</div><div>+91 99212 60647</div><div>sales@aarushenterprises.in</div><a href="https://wa.me/919921260647" class="text-decoration-none text-light">WhatsApp Chat</a></div>
       </div>
-      <hr class="border-secondary"><div class="text-center small">© 2025 Aarush Enterprises. All rights reserved.</div>
+      <hr class="border-secondary"><div class="text-center small">� 2025 Aarush Enterprises. All rights reserved.</div>
     </div>
   </footer>
 
@@ -265,6 +267,48 @@
       {id:29,name:"Table Napkins (100 pcs)",price:160,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/paper,napkin?lock=1029",desc:"2-ply disposable table napkins.",pack:"Pack of 100",stock:true},
       {id:30,name:"Wet Wipes / Moist Towelettes (100 pcs)",price:220,category:"Tissues & Wipes",img:"https://loremflickr.com/800/600/wet,wipes?lock=1030",desc:"Pre-moistened antibacterial wet wipes.",pack:"Pack of 100",stock:true}
     ];
+    const CATEGORY_IMAGES = {
+      "Paper Products": [
+        "https://5.imimg.com/data5/ANDROID/Default/2024/7/436778190/HJ/WQ/VK/6866384/product-jpeg-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2022/5/LB/SV/LS/26328942/disposable-paper-cup-500x500.jpg",
+        "https://5.imimg.com/data5/ANDROID/Default/2024/6/429046828/JL/YE/ID/6866384/product-jpeg-500x500.jpg",
+        "https://images.unsplash.com/photo-1510683663231-1f42f84fab28?auto=format&fit=crop&w=900&q=80"
+      ],
+      "Plastic Ware": [
+        "https://5.imimg.com/data5/DP/WF/HA/SELLER-6866384/250ml-disposable-food-container-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2024/2/391554770/QS/LP/CI/6866384/food-storage-containers-500x500.jpg",
+        "https://3.imimg.com/data3/PE/WY/MY-6866384/square-container-125-ml-500x500.jpg",
+        "https://images.unsplash.com/photo-1584269600519-112d071b95f1?auto=format&fit=crop&w=900&q=80"
+      ],
+      "Cleaning Supplies": [
+        "https://images.unsplash.com/photo-1583947582886-f40ec95dd752?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=80"
+      ],
+      "Kitchen Essentials": [
+        "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1470549813517-2fa741d25c92?auto=format&fit=crop&w=900&q=80"
+      ],
+      "Packaging & Foils": [
+        "https://5.imimg.com/data5/ANDROID/Default/2024/7/436747186/OG/GL/DS/6866384/product-jpeg-500x500.jpg",
+        "https://5.imimg.com/data5/ANDROID/Default/2024/7/436747500/TI/XM/YM/6866384/product-jpeg-500x500.jpg",
+        "https://images.unsplash.com/photo-1598454444875-2f3e1ea4f6a1?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1622037022824-0c71d7ad7caa?auto=format&fit=crop&w=900&q=80"
+      ],
+      "Tissues & Wipes": [
+        "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=900&q=80",
+        "https://5.imimg.com/data5/SELLER/Default/2023/10/353726502/CU/VM/FT/6866384/food-container-500x500.jpg",
+        "https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1631635589499-afd87d52bf64?auto=format&fit=crop&w=900&q=80"
+      ]
+    };
+    PRODUCTS.forEach((p,i)=>{
+      const pool = CATEGORY_IMAGES[p.category] || [];
+      if(pool.length) p.img = pool[i % pool.length];
+    });
     const categories = ["Paper Products","Plastic Ware","Cleaning Supplies","Kitchen Essentials","Packaging & Foils","Tissues & Wipes"];
     const catClass = {"Paper Products":"cat-paper","Plastic Ware":"cat-plastic","Cleaning Supplies":"cat-cleaning","Kitchen Essentials":"cat-kitchen","Packaging & Foils":"cat-pack","Tissues & Wipes":"cat-tissue"};
     const CART = {};
@@ -309,7 +353,7 @@
     syncControls(stockOnly,stockOnlyMobile,"checked"); syncControls(stockOnlyMobile,stockOnly,"checked");
 
     function activeCats(){return [...document.querySelectorAll(".d-:checked")].map(el=>el.value);}
-    function inr(v){return "₹"+v.toLocaleString("en-IN");}
+    function inr(v){return "?"+v.toLocaleString("en-IN");}
 
     function getFiltered(){
       const search = searchInput.value.trim().toLowerCase();
@@ -377,34 +421,12 @@
     }
 
     function getGalleryShots(p){
-      const q = p.name.toLowerCase();
-      let key = "product";
-      if(q.includes("cup")) key = "paper,cup";
-      else if(q.includes("plate")) key = "paper,plate";
-      else if(q.includes("straw")) key = "paper,straw";
-      else if(q.includes("bag")) key = "kraft,paper,bag";
-      else if(q.includes("glass")) key = "plastic,glass";
-      else if(q.includes("container")) key = "food,container";
-      else if(q.includes("spoon")) key = q.includes("wooden") ? "wooden,spoon" : "plastic,spoon";
-      else if(q.includes("fork")) key = q.includes("wooden") ? "wooden,fork" : "plastic,fork";
-      else if(q.includes("phenyl") || q.includes("cleaner")) key = "cleaning,liquid,bottle";
-      else if(q.includes("dishwash")) key = "dishwashing,liquid";
-      else if(q.includes("handwash")) key = "handwash,soap,bottle";
-      else if(q.includes("sanitizer")) key = "sanitizer,bottle";
-      else if(q.includes("foil")) key = "aluminium,foil,roll";
-      else if(q.includes("cling")) key = "plastic,wrap,roll";
-      else if(q.includes("parchment") || q.includes("butter paper")) key = "baking,parchment,paper";
-      else if(q.includes("zip lock")) key = "ziplock,bag";
-      else if(q.includes("tissue")) key = "tissue,box";
-      else if(q.includes("napkin")) key = "paper,napkin";
-      else if(q.includes("wet wipes")) key = "wet,wipes";
-      else if(q.includes("skewers")) key = "bamboo,skewers";
-      const base = p.id * 10;
+      const pool = CATEGORY_IMAGES[p.category] || [p.img];
       return [
-        {label:"Front",url:`https://loremflickr.com/1000/800/${key}?lock=${base+1}`},
-        {label:"Left Side",url:`https://loremflickr.com/1000/800/${key},side?lock=${base+2}`},
-        {label:"Right Side",url:`https://loremflickr.com/1000/800/${key},angle?lock=${base+3}`},
-        {label:"Back/Detail",url:`https://loremflickr.com/1000/800/${key},packaging?lock=${base+4}`}
+        {label:"Front",url:pool[0] || p.img},
+        {label:"Side View",url:pool[1] || p.img},
+        {label:"Usage View",url:pool[2] || p.img},
+        {label:"Pack Detail",url:pool[3] || p.img}
       ];
     }
 
@@ -499,9 +521,9 @@ Business: ${document.getElementById("business").value.trim()}
 Address: ${document.getElementById("address").value.trim()}
 ------------------------------
 ORDER ITEMS:
-${rows.map(r=>`- ${r.p.name} x${r.qty} packs = ₹${(r.p.price*r.qty).toLocaleString("en-IN")}`).join("\n")}
+${rows.map(r=>`- ${r.p.name} x${r.qty} packs = ?${(r.p.price*r.qty).toLocaleString("en-IN")}`).join("\n")}
 ------------------------------
-TOTAL: ₹${total.toLocaleString("en-IN")}
+TOTAL: ?${total.toLocaleString("en-IN")}
 ------------------------------
 Notes: ${document.getElementById("notes").value.trim()||"N/A"}
 Sent via AarushEnterprises.com`;

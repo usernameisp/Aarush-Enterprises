@@ -14,15 +14,15 @@
       --primary:#1565c0;--accent:#ff7a18;--accent-light:#ffe2cc;--white:#fff;--gray-light:#f4f8ff;
       --success:#1f9d55;--text:#162033;--ink:#0d1b2a;--violet:#6d28d9;
     }
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"DM Sans",sans-serif;color:var(--text);background:linear-gradient(180deg,#f7fbff,#eef5ff)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"DM Sans",sans-serif;color:var(--text);background:#f7fbff}
     h1,h2,h3,h4,h5,h6{font-family:"Playfair Display",serif}
     .section-content{padding:90px 0}
     .navbar{transition:all .35s ease}
-    .navbar.is-solid{background:linear-gradient(90deg,#0d47a1,#1565c0,#283593)!important;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(14,42,89,.35)}
-    .brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffd166);display:grid;place-items:center;color:#1d1d1d;font-weight:800}
+    .navbar.is-solid{background:#0f172a!important;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(14,42,89,.35)}
+    .brand-mark{width:36px;height:36px;border-radius:10px;background:#ff7a18;display:grid;place-items:center;color:#fff;font-weight:800}
     .brand-text{font-weight:800;letter-spacing:.2px}
-    .btn-wa{background:linear-gradient(135deg,#25d366,#128c7e);border:0;color:#fff;font-weight:700}
-    .btn-wa:hover{background:linear-gradient(135deg,#1ebe5c,#0f7d70);color:#fff}
+    .btn-wa{background:#128c7e;border:0;color:#fff;font-weight:700}
+    .btn-wa:hover{background:#0f766e;color:#fff}
     .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-bottom:58px;background:#0b0b0b;overflow:hidden}
     .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(0,0,0,.82) 22%,rgba(0,0,0,.52) 56%,rgba(0,0,0,.78) 100%)}
     .hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.12;background-image:radial-gradient(#ffffff 1px, transparent 1px);background-size:3px 3px}
@@ -38,7 +38,7 @@
     .hero h2{font-size:clamp(1.25rem,2.6vw,2rem)}
     .hero p{color:#e6e6e6}
     .hero-copy .btn{border-radius:12px;padding:.8rem 1.2rem}
-    .marquee-wrap{background:linear-gradient(90deg,#004d40,#1565c0,#6d28d9);overflow:hidden;padding:14px 0;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+    .marquee-wrap{background:#111;overflow:hidden;padding:14px 0;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
     .hero-marquee{position:absolute;left:0;right:0;bottom:0;z-index:3}
     .marquee-track{
       display:inline-flex;white-space:nowrap;color:#fff;font-weight:700;min-width:200%;
@@ -57,8 +57,8 @@
     .sell-scroll{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
     .why-card{padding:24px;height:100%}
     .why-icon{font-size:2rem;color:var(--violet)}
-    .cta-band{background:linear-gradient(130deg,#1565c0,#6d28d9,#ff7a18);color:#fff;border-radius:22px;padding:52px 24px;text-align:center;box-shadow:0 18px 45px rgba(21,101,192,.35)}
-    footer{background:linear-gradient(140deg,#0d1b2a,#1d3557,#2a2a72);color:#fff}
+    .cta-band{background:#1565c0;color:#fff;border-radius:22px;padding:52px 24px;text-align:center;box-shadow:0 18px 45px rgba(21,101,192,.35)}
+    footer{background:#0f172a;color:#fff}
     footer a{color:#fff;text-decoration:none}
     footer a:hover{color:#cfcfcf}
     .text-warning,.text-warning-emphasis{color:#ffb703 !important}
@@ -66,6 +66,8 @@
       .hero{padding-top:90px;padding-bottom:103px}
       .hero-copy{text-align:center}
       #heroBtns{justify-content:center}
+      .navbar-collapse{background:#000;border-radius:12px;padding:.75rem;margin-top:.55rem}
+      .navbar .nav-link{color:#fff!important}
       .sell-scroll{display:flex;overflow-x:auto;padding-bottom:6px}
       .sell-scroll .col{min-width:280px}
     }
@@ -212,7 +214,7 @@
         </div>
         <div class="col-lg-4">
           <h6>Contact</h6>
-          <div>123 Market Road, Mumbai, India</div>
+          <div>Ganesh Nagar, Thergaon, Dange Chowk, Chinchwad 411033, Pune, Maharashtra</div>
           <div>+91 99212 60647</div>
           <div>sales@aarushenterprises.in</div>
           <a href="https://wa.me/919921260647" target="_blank">WhatsApp Chat</a>
